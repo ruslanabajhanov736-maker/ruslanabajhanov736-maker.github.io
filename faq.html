@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопросы — info</title>
+<meta name="description" content="Ответы на частые вопросы про карточки товара, сайты и Telegram-ботов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-logo">info · Карточки · Сайты · Боты</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="uslugi.html">Услуги</a></li>
+    <li><a href="portfolio.html">Примеры</a></li>
+    <li><a href="faq.html" class="active">Вопросы</a></li>
+    <li><a href="contact.html">Заказать</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="section-number">Вопросы</div>
+  <h1>Частые <em>вопросы</em></h1>
+  <p>Если не нашли ответ — просто напишите боту, он уточнит и передаст менеджеру.</p>
+</div>
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-header reveal">
+    <h2>Вопросы</h2>
+    <span>Частые вопросы</span>
+  </div>
+  <div class="faq-list reveal">
+    <details>
+      <summary>Есть ли скидка при заказе нескольких карточек?</summary>
+      <p>Да, каждая следующая карточка в заказе дешевле на 100 ₽.</p>
+    </details>
+    <details>
+      <summary>Как оплатить?</summary>
+      <p>Оплата российскими картами и картами Visa и Mastercard.</p>
+    </details>
+    <details>
+      <summary>Как быстро будет готово?</summary>
+      <p>Карточка товара — обычно 2 часа. Сайт-визитка — 1–2 дня. Telegram-бот с ИИ — 2–3 дня. Сроки зависят от объёма и сложности задачи.</p>
+    </details>
+    <details>
+      <summary>Для каких маркетплейсов делаете карточки?</summary>
+      <p>Wildberries, Ozon, Яндекс Маркет и другие — учитываем формат конкретной площадки.</p>
+    </details>
+    <details>
+      <summary>Сайт и бот — это тоже вы делаете, или подрядчики?</summary>
+      <p>Делаем сами. Этот сайт и бот, которому вы сейчас пишете — наша собственная работа, можно посмотреть на странице <a href="portfolio.html" style="color:var(--rust)">«Примеры работ»</a>.</p>
+    </details>
+    <details>
+      <summary>Как сделать заказ?</summary>
+      <p>Нажмите «Написать в Telegram» — ассистент уточнит, что нужно: карточка, сайт или бот, задаст пару вопросов и оформит заявку.</p>
+    </details>
+  </div>
+</section>
+
+
+
+<footer>
+  <div>© 2026 info</div>
+  <div><span>✦</span> Карточки товара · Сайты · Telegram-боты</div>
+  <div>Все права защищены</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, summary').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  setTimeout(() => reveals.forEach(el => el.classList.add('visible')), 1200);
+</script>
+
+</body>
+</html>

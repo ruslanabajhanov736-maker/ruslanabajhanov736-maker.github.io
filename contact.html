@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заказать — info</title>
+<meta name="description" content="Заказать карточку товара, сайт или Telegram-бота с ИИ. Заявка в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-logo">info · Карточки · Сайты · Боты</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Главная</a></li>
+    <li><a href="uslugi.html">Услуги</a></li>
+    <li><a href="portfolio.html">Примеры</a></li>
+    <li><a href="faq.html">Вопросы</a></li>
+    <li><a href="contact.html" class="active">Заказать</a></li>
+  </ul>
+</nav>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-bg">Заказ</div>
+  <div class="contact-inner reveal">
+    <div class="section-number" style="margin-bottom:24px; display:inline-block">03 / Заказать</div>
+    <h2>Готовы<br><em>начать?</em></h2>
+    <p>Напишите боту, что нужно — уточним детали, рассчитаем стоимость и возьмём заказ в работу.</p>
+    <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="contact-cta">💬 t.me/Teo_uu_bot</a>
+  </div>
+</section>
+
+
+
+<footer>
+  <div>© 2026 info</div>
+  <div><span>✦</span> Карточки товара · Сайты · Telegram-боты</div>
+  <div>Все права защищены</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, summary').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  setTimeout(() => reveals.forEach(el => el.classList.add('visible')), 1200);
+</script>
+
+</body>
+</html>
