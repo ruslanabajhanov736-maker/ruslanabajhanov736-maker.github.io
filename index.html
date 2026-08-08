@@ -3,173 +3,621 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>info — карточки товара для маркетплейсов</title>
-<meta name="description" content="Карточки товара на любой маркетплейс от 800 ₽. Готово за 2 часа. Заказ прямо в Telegram.">
+<title>info — карточки товара, сайты и Telegram-боты с ИИ</title>
+<meta name="description" content="Карточки товара для маркетплейсов, сайты-визитки и Telegram-боты с ИИ под ключ. Заказ в Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --bg:#0f1115;
-    --card:#171a21;
-    --accent:#2ea6ff;
-    --accent2:#5b8def;
-    --text:#f4f6f8;
-    --muted:#9aa4b2;
+  :root {
+    --cream: #F5F0E8;
+    --ink: #0D0D0D;
+    --rust: #C8441A;
+    --sand: #D9C9A8;
+    --fog: #9B9086;
+    --paper: #EDE8DF;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.5;
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
   }
-  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
 
-  header{padding:80px 0 60px;text-align:center;}
-  header .badge{
-    display:inline-block;background:rgba(46,166,255,.12);color:var(--accent);
-    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:24px;
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--rust);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+    mix-blend-mode: multiply;
   }
-  h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-0.02em;margin-bottom:16px;}
-  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  header p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 32px;}
+  .cursor.hover { width: 40px; height: 40px; opacity: 0.4; }
 
-  .cta{
-    display:inline-flex;align-items:center;gap:10px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    color:#fff;text-decoration:none;font-weight:700;font-size:17px;
-    padding:16px 32px;border-radius:14px;
-    box-shadow:0 8px 24px rgba(46,166,255,.35);
-    transition:transform .15s ease, box-shadow .15s ease;
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px;
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.5;
   }
-  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(46,166,255,.45);}
-  .cta small{display:block;font-weight:400;opacity:.85;font-size:13px;}
 
-  section{padding:48px 0;}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  @media(max-width:720px){.grid{grid-template-columns:1fr;}}
+  @media (hover: none) { body { cursor: auto; } .cursor { display: none; } }
 
-  .card{
-    background:var(--card);border:1px solid rgba(255,255,255,.06);
-    border-radius:16px;padding:24px;
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 48px;
+    mix-blend-mode: multiply;
   }
-  .card .num{color:var(--accent);font-weight:800;font-size:14px;margin-bottom:10px;}
-  .card h3{font-size:18px;margin-bottom:8px;}
-  .card p{color:var(--muted);font-size:15px;}
-
-  .price{
-    background:var(--card);border:1px solid rgba(255,255,255,.06);
-    border-radius:20px;padding:40px;text-align:center;margin:24px 0;
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fog); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--fog); text-decoration: none; transition: color 0.3s;
   }
-  .price .amount{font-size:48px;font-weight:800;margin:8px 0;}
-  .price .amount span{font-size:20px;color:var(--muted);font-weight:500;}
-  .price ul{list-style:none;color:var(--muted);font-size:15px;margin-top:16px;display:inline-block;text-align:left;}
-  .price li{padding:4px 0;}
-  .price li::before{content:"✓ ";color:var(--accent);font-weight:700;}
+  .nav-links a:hover { color: var(--ink); }
 
-  .faq{border-top:1px solid rgba(255,255,255,.08);padding-top:12px;}
-  .faq details{border-bottom:1px solid rgba(255,255,255,.08);padding:16px 0;}
-  .faq summary{cursor:pointer;font-weight:600;font-size:16px;}
-  .faq p{color:var(--muted);margin-top:10px;font-size:15px;}
-
-  footer{text-align:center;padding:60px 0 40px;color:var(--muted);font-size:14px;}
-  footer a{color:var(--accent);text-decoration:none;}
-
-  .sticky-cta{
-    position:fixed;bottom:0;left:0;right:0;
-    background:rgba(15,17,21,.9);backdrop-filter:blur(8px);
-    border-top:1px solid rgba(255,255,255,.08);
-    padding:12px 20px;display:none;justify-content:center;z-index:10;
+  /* ─── HERO ─── */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: flex-end; padding: 120px 48px 80px; position: relative; z-index: 2; }
+  .hero-label {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
   }
-  @media(max-width:560px){.sticky-cta{display:flex;}}
+  .hero-name {
+    font-family: 'Playfair Display', serif; font-size: clamp(48px, 6.5vw, 92px); font-weight: 900;
+    line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--rust); }
+  .hero-desc {
+    font-size: 15px; line-height: 1.7; color: var(--fog); max-width: 360px; margin-bottom: 56px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 16px;
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 4px;
+    transition: color 0.3s, border-color 0.3s; opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards; width: fit-content;
+  }
+  .hero-cta:hover { color: var(--rust); border-color: var(--rust); }
+  .hero-cta::after { content: '→'; }
+
+  .hero-right { position: relative; background: var(--paper); overflow: hidden; }
+  .hero-right::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, var(--sand) 39px, var(--sand) 40px);
+    opacity: 0.4;
+  }
+  .hero-badge {
+    position: absolute; bottom: 48px; right: 48px;
+    font-family: 'Playfair Display', serif; font-size: 140px; font-weight: 900; color: var(--sand);
+    line-height: 0.85; text-align: right; opacity: 0; animation: fadeIn 1.2s ease 1s forwards;
+  }
+  .hero-badge span { display: block; font-size: 16px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fog); font-family: 'DM Mono', monospace; margin-top: 8px; }
+  .hero-scroll {
+    position: absolute; bottom: 48px; left: 48px;
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--fog); writing-mode: vertical-rl; opacity: 0; animation: fadeIn 1s ease 1.2s forwards;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker { background: var(--ink); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; animation: scroll 22s linear infinite; }
+  .ticker-item { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); padding: 0 48px; }
+  .ticker-dot { color: var(--rust); margin: 0 8px; }
+
+  /* ─── ABOUT ─── */
+  .about { padding: 120px 48px; display: grid; grid-template-columns: 200px 1fr; gap: 80px; max-width: 1200px; margin: 0 auto; }
+  .section-number { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.3em; color: var(--rust); text-transform: uppercase; padding-top: 8px; }
+  .about-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4vw, 54px); font-weight: 700; line-height: 1.1; margin-bottom: 32px; letter-spacing: -0.02em; }
+  .about-content h2 em { font-style: italic; color: var(--rust); }
+  .about-text { font-size: 16px; line-height: 1.8; color: var(--fog); max-width: 560px; margin-bottom: 48px; }
+  .about-stats { display: flex; gap: 64px; flex-wrap: wrap; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; line-height: 1; color: var(--ink); }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fog); margin-top: 4px; }
+
+  /* ─── SECTION HEADER (shared) ─── */
+  .section-header { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--sand); padding-top: 24px; margin-bottom: 64px; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.5vw, 46px); font-weight: 700; letter-spacing: -0.02em; }
+  .section-header span { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--fog); }
+
+  /* ─── PORTFOLIO / MOCK CARDS ─── */
+  .portfolio { padding: 0 48px 120px; max-width: 1200px; margin: 0 auto; }
+  .portfolio-note { font-size: 13px; color: var(--fog); margin: -40px 0 48px; max-width: 480px; font-style: italic; }
+  .mock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .mock-card {
+    aspect-ratio: 3 / 4; border-radius: 14px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 18px;
+    box-shadow: 0 20px 40px rgba(13,13,13,0.12);
+    transition: transform 0.4s cubic-bezier(0.25,1,0.5,1);
+  }
+  .mock-card:hover { transform: translateY(-8px); }
+  .mock-card.c1 { background: linear-gradient(145deg, #C8441A, #E08355); }
+  .mock-card.c2 { background: linear-gradient(145deg, #EDE8DF, #D9C9A8); }
+  .mock-card.c3 { background: linear-gradient(145deg, #F5F0E8, #C8441A55); }
+  .mock-card.c4 { background: linear-gradient(145deg, #0D0D0D, #3a3a3a); }
+  .mock-badge {
+    align-self: flex-start; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(13,13,13,0.85); color: var(--cream); padding: 5px 10px; border-radius: 999px;
+  }
+  .mock-card.c2 .mock-badge, .mock-card.c3 .mock-badge { background: rgba(13,13,13,0.08); color: var(--ink); }
+  .mock-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 100px; height: 100px; }
+  .mock-card.c1 .mock-icon { color: rgba(255,255,255,0.85); }
+  .mock-card.c2 .mock-icon { color: rgba(13,13,13,0.55); }
+  .mock-card.c3 .mock-icon { color: rgba(200,68,26,0.75); }
+  .mock-card.c4 .mock-icon { color: rgba(245,240,232,0.8); }
+  .mock-info { position: relative; z-index: 1; }
+  .mock-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .mock-card.c1 .mock-title, .mock-card.c4 .mock-title { color: var(--cream); }
+  .mock-card.c2 .mock-title, .mock-card.c3 .mock-title { color: var(--ink); }
+  .mock-meta { display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; }
+  .mock-card.c1 .mock-meta, .mock-card.c4 .mock-meta { color: rgba(245,240,232,0.75); }
+  .mock-card.c2 .mock-meta, .mock-card.c3 .mock-meta { color: rgba(13,13,13,0.6); }
+  .mock-stars { color: var(--rust); }
+
+  /* ─── CASE LIST ─── */
+  .case-subhead {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--fog); margin: 72px 0 24px; border-top: 1px solid var(--sand); padding-top: 24px;
+  }
+  .case-list { display: flex; flex-direction: column; }
+  .case-item {
+    display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 32px;
+    padding: 24px 0; border-bottom: 1px solid var(--sand); text-decoration: none; color: var(--ink);
+    transition: padding-left 0.3s ease, color 0.3s ease; cursor: none;
+  }
+  .case-item:hover { padding-left: 16px; color: var(--rust); }
+  .case-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--fog); }
+  .case-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+  .case-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+  .case-tag {
+    font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--fog); border: 1px solid var(--sand); padding: 3px 8px; border-radius: 2px;
+  }
+  .case-arrow { font-size: 18px; color: var(--fog); transition: transform 0.3s ease, color 0.3s ease; }
+  .case-item:hover .case-arrow { color: var(--rust); transform: translate(4px, -4px); }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--ink); color: var(--cream); padding: 120px 48px; }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+  .services .section-header { border-color: #333; }
+  .services .section-header h2 { color: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #222; border: 1px solid #222; }
+  .service-card { background: var(--ink); padding: 44px 36px; transition: background 0.3s; }
+  .service-card:hover { background: #161616; }
+  .service-icon { font-size: 26px; margin-bottom: 22px; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.01em; }
+  .service-card p { font-size: 13.5px; line-height: 1.7; color: #777; }
+  .service-num { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: var(--rust); margin-bottom: 14px; }
+
+  /* ─── PROCESS ─── */
+  .process { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+  .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .process-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 50px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 24px; }
+  .process-text h2 em { font-style: italic; color: var(--rust); }
+  .process-text p { font-size: 15px; line-height: 1.8; color: var(--fog); }
+  .process-steps { display: flex; flex-direction: column; }
+  .process-step { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--sand); }
+  .process-step:last-child { border-bottom: none; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--sand); min-width: 44px; }
+  .step-body h4 { font-size: 16px; font-weight: 400; margin-bottom: 4px; }
+  .step-body p { font-size: 13.5px; color: var(--fog); line-height: 1.6; }
+
+  /* ─── FAQ ─── */
+  .faq-section { padding: 0 48px 120px; max-width: 900px; margin: 0 auto; }
+  .faq-list details { border-bottom: 1px solid var(--sand); padding: 22px 0; }
+  .faq-list summary {
+    cursor: none; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; font-size: 22px; color: var(--rust); transition: transform 0.3s; }
+  .faq-list details[open] summary::after { transform: rotate(45deg); }
+  .faq-list p { font-size: 14.5px; line-height: 1.7; color: var(--fog); margin-top: 14px; max-width: 640px; }
+
+  /* ─── CONTACT ─── */
+  .contact { padding: 140px 48px; text-align: center; position: relative; overflow: hidden; }
+  .contact-bg {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Playfair Display', serif; font-size: 260px; font-weight: 900; color: var(--sand); opacity: 0.3;
+    white-space: nowrap; pointer-events: none; user-select: none;
+  }
+  .contact-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  .contact h2 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 6vw, 76px); font-weight: 900; line-height: 1; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .contact h2 em { font-style: italic; color: var(--rust); }
+  .contact p { font-size: 15px; color: var(--fog); line-height: 1.7; margin-bottom: 48px; }
+  .contact-cta {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: 'Playfair Display', serif; font-size: clamp(18px, 3vw, 26px); font-style: italic;
+    color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--rust); padding-bottom: 6px; transition: color 0.3s;
+  }
+  .contact-cta:hover { color: var(--rust); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: #444; padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  footer span { color: var(--rust); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .mock-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 24px 60px; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; gap: 32px; padding: 80px 24px; }
+    .portfolio { padding: 0 24px 80px; }
+    .portfolio-note { margin-top: 0; }
+    .services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process { padding: 80px 24px; }
+    .process-grid { grid-template-columns: 1fr; gap: 40px; }
+    .faq-section { padding: 0 24px 80px; }
+    .contact { padding: 80px 24px; }
+    .contact-bg { font-size: 100px; }
+    footer { flex-direction: column; gap: 8px; padding: 24px; text-align: center; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <span class="badge">Работаем пн–пт 9:00–19:00, сб–вс 10:00–16:00</span>
-    <h1>Карточки товара, которые <span>продают</span></h1>
-    <p>Готовим карточки для любого маркетплейса. Присылаете фото и данные — забираете готовую карточку через 2 часа.</p>
-    <a class="cta" href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener">
-      💬 Написать в Telegram
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">info · Карточки · Сайты · Боты</div>
+  <ul class="nav-links">
+    <li><a href="#about">Почему мы</a></li>
+    <li><a href="#portfolio">Примеры</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <li><a href="#contact">Заказать</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-label">Карточки товара · Сайты · Telegram-боты</p>
+    <h1 class="hero-name">Делаем то,<br>что <em>продаёт</em></h1>
+    <p class="hero-desc">
+      Карточки товара для маркетплейсов, сайты-визитки и Telegram-боты с ИИ — под ключ, быстро и без лишних созвонов. Пишете боту, что нужно, забираете готовый результат.
+    </p>
+    <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="hero-cta">Написать в Telegram</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-badge">3<span>Услуги в одном месте</span></div>
+    <div class="hero-scroll">Прокрутить вниз</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">Карточки товара<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Сайты-визитки<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Telegram-боты с ИИ<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Wildberries · Ozon · Я.Маркет<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">От 800 ₽<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">От 3000 ₽<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">От 7000 ₽<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Карточки товара<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Сайты-визитки<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Telegram-боты с ИИ<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Wildberries · Ozon · Я.Маркет<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">От 800 ₽<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">От 3000 ₽<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">От 7000 ₽<span class="ticker-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ПОЧЕМУ МЫ -->
+<section class="about" id="about">
+  <div class="section-number">01 / Почему мы</div>
+  <div class="about-content reveal">
+    <h2>Три услуги,<br>один <em>подрядчик</em></h2>
+    <p class="about-text">
+      Карточки товара, сайт-визитка или Telegram-бот с ИИ — не нужно искать отдельного исполнителя
+      под каждую задачу. Пишете боту, что нужно — мы уточняем детали и делаем результат, который
+      реально работает на вашу продажу. Без скрытых доплат и лишней бюрократии.
+    </p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">800₽</div>
+        <div class="stat-label">Карточка от</div>
+      </div>
+      <div>
+        <div class="stat-num">3000₽</div>
+        <div class="stat-label">Сайт от</div>
+      </div>
+      <div>
+        <div class="stat-num">7000₽</div>
+        <div class="stat-label">Бот с ИИ от</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРИМЕРЫ / ПОРТФОЛИО -->
+<section class="portfolio" id="portfolio">
+  <div class="section-header reveal">
+    <h2>Примеры работ</h2>
+    <span>Карточки, сайты, боты</span>
+  </div>
+  <p class="portfolio-note reveal">
+    Карточки ниже — демонстрация стиля оформления, делаются индивидуально под ваш товар. А сайт и бот — реальный готовый пример: сами и открылись, и работают прямо сейчас.
+  </p>
+  <div class="mock-grid">
+    <div class="mock-card c1 reveal">
+      <span class="mock-badge">−20%</span>
+      <svg class="mock-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M35 18 Q50 6 65 18 L62 30 Q50 22 38 30 Z"/>
+        <path d="M38 30 L25 38 L20 55 L28 58 L32 46 L30 88 L70 88 L68 46 L72 58 L80 55 L75 38 L62 30"/>
+        <path d="M44 32 Q50 37 56 32"/>
+        <line x1="47" y1="40" x2="47" y2="50"/>
+        <line x1="53" y1="40" x2="53" y2="50"/>
+      </svg>
+      <div class="mock-info">
+        <div class="mock-title">Худи oversize</div>
+        <div class="mock-meta"><span class="mock-stars">★★★★★</span><span>1 490 ₽</span></div>
+      </div>
+    </div>
+    <div class="mock-card c2 reveal">
+      <span class="mock-badge">Хит продаж</span>
+      <svg class="mock-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 55 A28 28 0 0 1 78 55"/>
+        <rect x="14" y="52" width="16" height="26" rx="7"/>
+        <rect x="70" y="52" width="16" height="26" rx="7"/>
+      </svg>
+      <div class="mock-info">
+        <div class="mock-title">Беспроводные наушники</div>
+        <div class="mock-meta"><span class="mock-stars">★★★★★</span><span>3 990 ₽</span></div>
+      </div>
+    </div>
+    <div class="mock-card c3 reveal">
+      <span class="mock-badge">Новинка</span>
+      <svg class="mock-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="38" y="12" width="24" height="16" rx="4"/>
+        <path d="M44 28 L44 40 L40 46 L40 82 Q40 88 46 88 L54 88 Q60 88 60 82 L60 46 L56 40 L56 28"/>
+        <line x1="40" y1="60" x2="60" y2="60"/>
+      </svg>
+      <div class="mock-info">
+        <div class="mock-title">Сыворотка для лица</div>
+        <div class="mock-meta"><span class="mock-stars">★★★★★</span><span>890 ₽</span></div>
+      </div>
+    </div>
+    <div class="mock-card c4 reveal">
+      <span class="mock-badge">Скидка недели</span>
+      <svg class="mock-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 78 L60 36 Q66 30 74 24 Q80 20 82 22 Q84 24 80 30 Q74 38 68 44 L26 82 Z"/>
+        <line x1="18" y1="78" x2="12" y2="84"/>
+        <path d="M40 30 L58 12 Q64 6 70 10 Q74 14 68 20 L50 38"/>
+      </svg>
+      <div class="mock-info">
+        <div class="mock-title">Набор кухонных ножей</div>
+        <div class="mock-meta"><span class="mock-stars">★★★★★</span><span>2 250 ₽</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-subhead reveal">Реальный кейс — сайты и боты</div>
+  <div class="case-list">
+    <a href="https://ruslanabajhanov736-maker.github.io" target="_blank" rel="noopener" class="case-item reveal">
+      <span class="case-num">01</span>
+      <div>
+        <div class="case-title">Сайт-визитка «info»</div>
+        <div class="case-tags">
+          <span class="case-tag">Лендинг</span><span class="case-tag">Адаптив</span><span class="case-tag">GitHub Pages</span>
+        </div>
+      </div>
+      <span class="case-arrow">↗</span>
+    </a>
+    <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="case-item reveal">
+      <span class="case-num">02</span>
+      <div>
+        <div class="case-title">Telegram-бот с ИИ</div>
+        <div class="case-tags">
+          <span class="case-tag">Автодиалог</span><span class="case-tag">Сбор заявок</span><span class="case-tag">Groq AI</span>
+        </div>
+      </div>
+      <span class="case-arrow">↗</span>
     </a>
   </div>
-</header>
+</section>
 
-<section>
-  <div class="wrap">
-    <div class="grid">
-      <div class="card">
-        <div class="num">01</div>
-        <h3>Пишете боту</h3>
-        <p>Telegram-ассистент отвечает сразу, уточняет детали заказа и передаёт задачу в работу.</p>
+<!-- УСЛУГИ -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-header">
+      <h2>Что делаем</h2>
+      <span>Услуги</span>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">◈</div>
+        <h3>Карточка под ключ</h3>
+        <p>От макета до готового изображения, требования площадки уже учтены — доработок не нужно.</p>
       </div>
-      <div class="card">
-        <div class="num">02</div>
-        <h3>Готовим карточку</h3>
-        <p>Делаем карточку товара под любой маркетплейс — с учётом требований площадки.</p>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-icon">◉</div>
+        <h3>Инфографика</h3>
+        <p>Блоки с преимуществами, характеристиками и УТП — то, что реально влияет на решение купить.</p>
       </div>
-      <div class="card">
-        <div class="num">03</div>
-        <h3>Забираете за 2 часа</h3>
-        <p>Присылаем результат в чат. Оплата российскими картами и картами Visa и Mastercard.</p>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-icon">◎</div>
+        <h3>Срочные заказы</h3>
+        <p>Стандартный срок — 2 часа. Если нужно быстрее, просто скажите об этом в диалоге.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">⊕</div>
+        <h3>Под любую площадку</h3>
+        <p>Wildberries, Ozon, Яндекс Маркет — учитываем формат и требования конкретного маркетплейса.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <div class="service-icon">⊞</div>
+        <h3>Пакеты со скидкой</h3>
+        <p>Заказываете несколько карточек сразу — каждая следующая дешевле на 100 ₽.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <div class="service-icon">⊟</div>
+        <h3>Правки</h3>
+        <p>Если что-то нужно поправить после получения — согласуем правки с менеджером.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">07</div>
+        <div class="service-icon">◫</div>
+        <h3>Сайты и лендинги</h3>
+        <p>Сайт-визитка под ключ — от 3000 ₽, готово за 1–2 дня.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">08</div>
+        <div class="service-icon">◬</div>
+        <h3>Telegram-боты с ИИ</h3>
+        <p>Бот сам отвечает клиентам и собирает заявки — от 7000 ₽, готово за 2–3 дня.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="price">
-      <div>Стоимость</div>
-      <div class="amount">от 800 ₽ <span>/ карточка</span></div>
-      <ul>
-        <li>Готово за 2 часа</li>
-        <li>−100 ₽ за каждую следующую карточку в заказе</li>
-        <li>Подходит для любого маркетплейса</li>
-      </ul>
-      <div style="margin-top:24px;">
-        <a class="cta" href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener">
-          Рассчитать стоимость в Telegram
-        </a>
+<!-- КАК ЭТО РАБОТАЕТ -->
+<section class="process">
+  <div class="process-grid">
+    <div class="process-text reveal">
+      <div class="section-number" style="margin-bottom:24px">02 / Процесс</div>
+      <h2>Четыре шага<br>до <em>готового</em> результата</h2>
+      <p>Один и тот же простой процесс — что бы вы ни заказали: карточку, сайт или бота.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-body"><h4>Пишете боту в Telegram</h4><p>Рассказываете, что нужно: карточка товара, сайт-визитка или свой Telegram-бот.</p></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-body"><h4>Присылаете данные</h4><p>Для карточки — фото и цену, для сайта — тексты и референсы, для бота — что он должен знать и уметь.</p></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-body"><h4>Мы всё готовим</h4><p>Карточка — с учётом требований площадки, сайт и бот — под ключ, с настройкой и проверкой.</p></div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-body"><h4>Забираете готовый результат</h4><p>Карточка — за 2 часа, сайт — за 1–2 дня, бот — за 2–3 дня. Оплата российскими картами и картами Visa и Mastercard.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2 style="margin-bottom:8px;">Частые вопросы</h2>
-    <div class="faq">
-      <details>
-        <summary>Есть ли скидка при заказе нескольких карточек?</summary>
-        <p>Да, каждая следующая карточка в заказе дешевле на 100 ₽.</p>
-      </details>
-      <details>
-        <summary>Как оплатить?</summary>
-        <p>Оплата российскими картами и картами Visa и Mastercard.</p>
-      </details>
-      <details>
-        <summary>Как быстро будет готово?</summary>
-        <p>Стандартный срок — 2 часа с момента получения всех данных по товару.</p>
-      </details>
-      <details>
-        <summary>Как сделать заказ?</summary>
-        <p>Нажмите «Написать в Telegram» — ассистент задаст пару уточняющих вопросов и оформит заявку.</p>
-      </details>
-    </div>
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-header reveal">
+    <h2>Вопросы</h2>
+    <span>Частые вопросы</span>
+  </div>
+  <div class="faq-list reveal">
+    <details>
+      <summary>Есть ли скидка при заказе нескольких карточек?</summary>
+      <p>Да, каждая следующая карточка в заказе дешевле на 100 ₽.</p>
+    </details>
+    <details>
+      <summary>Как оплатить?</summary>
+      <p>Оплата российскими картами и картами Visa и Mastercard.</p>
+    </details>
+    <details>
+      <summary>Как быстро будет готово?</summary>
+      <p>Карточка товара — обычно 2 часа. Сайт-визитка — 1–2 дня. Telegram-бот с ИИ — 2–3 дня. Сроки зависят от объёма и сложности задачи.</p>
+    </details>
+    <details>
+      <summary>Для каких маркетплейсов делаете карточки?</summary>
+      <p>Wildberries, Ozon, Яндекс Маркет и другие — учитываем формат конкретной площадки.</p>
+    </details>
+    <details>
+      <summary>Сайт и бот — это тоже вы делаете, или подрядчики?</summary>
+      <p>Делаем сами. Этот сайт и бот, которому вы сейчас пишете — наша собственная работа, можно посмотреть в разделе «Примеры работ» выше.</p>
+    </details>
+    <details>
+      <summary>Как сделать заказ?</summary>
+      <p>Нажмите «Написать в Telegram» — ассистент уточнит, что нужно: карточка, сайт или бот, задаст пару вопросов и оформит заявку.</p>
+    </details>
   </div>
 </section>
 
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-bg">Заказ</div>
+  <div class="contact-inner reveal">
+    <div class="section-number" style="margin-bottom:24px; display:inline-block">03 / Заказать</div>
+    <h2>Готовы<br><em>начать?</em></h2>
+    <p>Напишите боту, что нужно — уточним детали, рассчитаем стоимость и возьмём заказ в работу.</p>
+    <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="contact-cta">💬 t.me/Teo_uu_bot</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <div class="wrap">
-    <p>info · пн–пт 9:00–19:00, сб–вс 10:00–16:00</p>
-    <p style="margin-top:8px;"><a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener">t.me/Teo_uu_bot</a></p>
-  </div>
+  <div>© 2026 info</div>
+  <div><span>✦</span> Карточки товара · Сайты · Telegram-боты</div>
+  <div>Все права защищены</div>
 </footer>
 
-<div class="sticky-cta">
-  <a class="cta" href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener">💬 Написать в Telegram</a>
-</div>
+<script>
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, summary').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // страховка: если по какой-то причине наблюдатель не сработал — всё равно показать контент
+  setTimeout(() => reveals.forEach(el => el.classList.add('visible')), 1200);
+</script>
 
 </body>
 </html>
