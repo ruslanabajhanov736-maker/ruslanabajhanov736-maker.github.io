@@ -279,14 +279,15 @@
     .mock-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 768px) {
-    nav { padding: 20px 24px; }
+    nav { padding: 20px 24px; mix-blend-mode: normal; background: var(--cream); }
     .nav-toggle { display: flex; }
     .nav-links {
-      display: none; flex-direction: column; gap: 0; position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
-      background: #ffffff; opacity: 1; padding: 8px 24px 16px;
-      z-index: 9500; mix-blend-mode: normal; isolation: isolate;
+      display: none; flex-direction: column; gap: 0; position: fixed; top: 64px; left: 0; right: 0;
+      height: calc(100vh - 64px); height: calc(100dvh - 64px);
+      background-color: #EDE0C8; opacity: 1; padding: 8px 24px 16px; overflow-y: auto;
+      z-index: 9500; mix-blend-mode: normal; isolation: isolate; -webkit-backdrop-filter: none; backdrop-filter: none;
     }
-    .nav-links.open { display: flex; }
+    .nav-links.open { display: flex !important; }
     .nav-links::before {
       content: "Другие страницы";
       display: block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
