@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Услуги — info</title>
 <meta name="description" content="Карточки товара, сайты-визитки и Telegram-боты с ИИ. Цены и сроки.">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<meta property="og:title" content="Услуги — info">
+<meta property="og:description" content="Карточки товара, сайты-визитки и Telegram-боты с ИИ. Цены и сроки.">
+<meta property="og:image" content="https://ruslanabajhanov736-maker.github.io/og-image.png">
+<meta property="og:url" content="https://ruslanabajhanov736-maker.github.io/uslugi.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
@@ -16,6 +23,7 @@
 
 <nav>
   <div class="nav-logo">info · Карточки · Сайты · Боты</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="index.html">Главная</a></li>
     <li><a href="uslugi.html" class="active">Услуги</a></li>
@@ -151,6 +159,19 @@
   reveals.forEach(el => observer.observe(el));
 
   setTimeout(() => reveals.forEach(el => el.classList.add('visible')), 1200);
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinksEl = document.querySelector('.nav-links');
+  if (navToggle && navLinksEl) {
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navLinksEl.classList.toggle('open');
+    });
+    navLinksEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      navLinksEl.classList.remove('open');
+    }));
+  }
 </script>
 
 </body>
