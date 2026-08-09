@@ -136,6 +136,13 @@
   /* ─── PORTFOLIO / MOCK CARDS ─── */
   .portfolio { padding: 0 48px 120px; max-width: 1200px; margin: 0 auto; }
   .portfolio-note { font-size: 13px; color: var(--fog); margin: -40px 0 48px; max-width: 480px; font-style: italic; }
+  .portfolio-warning {
+    display: flex; gap: 14px; align-items: flex-start; background: #FFF7E0; border: 1px solid #E8D48A;
+    border-radius: 14px; padding: 18px 22px; margin: -32px 0 48px; max-width: 720px;
+  }
+  .portfolio-warning .icon { font-size: 20px; line-height: 1; }
+  .portfolio-warning p { font-size: 13.5px; color: #6b5a1e; line-height: 1.6; }
+  .portfolio-warning b { color: #4a3d10; }
   .mock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .mock-card {
     aspect-ratio: 3 / 4; border-radius: 14px; position: relative; overflow: hidden;
