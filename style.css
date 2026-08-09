@@ -48,7 +48,7 @@
 
   /* ─── NAV ─── */
   nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9600;
     display: flex; justify-content: space-between; align-items: center;
     padding: 24px 48px;
     mix-blend-mode: multiply;
@@ -282,12 +282,18 @@
     nav { padding: 20px 24px; }
     .nav-toggle { display: flex; }
     .nav-links {
-      display: none; flex-direction: column; gap: 0; position: fixed; top: 64px; left: 0; right: 0;
-      background: var(--cream); padding: 8px 24px 16px; border-bottom: 1px solid var(--sand);
-      z-index: 99; mix-blend-mode: normal;
+      display: none; flex-direction: column; gap: 0; position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+      background: #ffffff; opacity: 1; padding: 8px 24px 16px;
+      z-index: 9500; mix-blend-mode: normal; isolation: isolate;
     }
     .nav-links.open { display: flex; }
+    .nav-links::before {
+      content: "Другие страницы";
+      display: block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--fog); padding: 14px 0 6px;
+    }
     .nav-links li { padding: 14px 0; border-bottom: 1px solid var(--sand); }
+    .nav-links li a { display: block; font-size: 15px; color: var(--ink); }
     .nav-links li:last-child { border-bottom: none; }
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-left { padding: 100px 24px 60px; }
