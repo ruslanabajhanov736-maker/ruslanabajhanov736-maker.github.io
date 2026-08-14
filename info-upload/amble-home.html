@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amble — Slow-Living Cabin Retreats</title>
+<meta name="description" content="Демо многостраничного сайта: тёплый минимал, плавающая навигация, липкая колонка с карточками особенностей.">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="stylesheet" href="amble.css?v=4">
+</head>
+<body>
+
+<nav class="nav-wrap">
+  <div class="nav-pill">
+    <a href="amble-home.html" class="brand serif" style="font-style:italic">Amble.</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="nav-drop" id="navDrop">
+    <a href="amble-home.html" class="active">Home</a>
+    <a href="amble-stays.html">Stays</a>
+    <a href="amble-experience.html">Experience</a>
+    <a href="amble-journal.html">Journal</a>
+    <a href="amble-contact.html">Book a stay</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============================ ГЕРОЙ ============================ -->
+<section class="hero">
+  <img src="amble-assets/hero.jpg" alt="Forest stream near an Amble cabin" loading="eager">
+  <div class="hero-scrim"></div>
+  <div class="hero-in">
+    <h1>Stay somewhere<br>that <span class="serif">slows you down</span></h1>
+    <p class="sub">Amble is a collection of off-grid cabins and slow-living retreats — built for people who want less noise and more room to breathe.</p>
+    <div class="cta-bar">
+      <span class="full">No check-in lines. No fixed itineraries. Just you, the quiet, and a fire that's already lit.</span>
+      <span class="mobile">No noise. Just you, and the quiet.</span>
+      <a href="amble-contact.html"><button>Book your stay</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ О НАС ============================ -->
+<section class="about" id="about">
+  <div class="about-top reveal">
+    <p>We build cabins that move at your pace, not against it. Designed for stillness, presence, and the kind of rest that actually restores.</p>
+    <div class="about-btns">
+      <a href="mailto:hello@amble.stay" class="pill-btn pill-dark">
+        <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#321C04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+        Say hello
+      </a>
+      <a href="mailto:hello@amble.stay?subject=Join%20the%20list" class="pill-btn pill-muted">
+        <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#321C04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+        Join the list
+      </a>
+    </div>
+  </div>
+
+  <div class="divider reveal"><span class="dot"></span><span class="line"></span><span class="dot"></span></div>
+
+  <div class="about-bottom reveal">
+    <div class="about-logo">
+      <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 256 256 L 178 256 C 150.386 256 128 233.614 128 206 L 128 256 L 0 256 L 0 192 C 0 156.654 28.654 128 64 128 C 99.346 128 128 156.654 128 192 L 128 128 L 256 128 Z M 78 0 C 105.614 0 128 22.386 128 50 L 128 0 L 256 0 L 256 64 C 256 99.346 227.346 128 192 128 C 156.654 128 128 99.346 128 64 L 128 128 L 0 128 L 0 0 Z" fill="#321C04"/></svg>
+      <span>Slow /<br>Living</span>
+    </div>
+    <p class="statement">We build cabins and retreats for people who've stopped trying to do it all. Amble isn't about escaping your life — it's about finding a pace inside it that actually feels like yours.</p>
+  </div>
+</section>
+
+<!-- ============================ ОСОБЕННОСТИ ============================ -->
+<section class="features">
+  <div class="feat-grid">
+    <div class="feat-left">
+      <h2 class="reveal">Places that move with your pace, not against it</h2>
+
+      <div class="feat-nav">
+        <button>Built for stillness, not itineraries</button>
+        <button>The gentlest way to arrive</button>
+        <button>Undisturbed, unplugged</button>
+      </div>
+
+      <div class="feat-cta">
+        <p>No noise. No fixed itineraries. Just a place that's already still.</p>
+        <a href="amble-contact.html"><button style="background:#fff;color:#000;font-size:14px;font-weight:500;padding:11px 20px;border-radius:11px;width:fit-content">Book your stay</button></a>
+      </div>
+    </div>
+
+    <div class="feat-cards">
+      <div class="feat-card">
+        <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 256 256 L 178 256 C 150.386 256 128 233.614 128 206 L 128 256 L 0 256 L 0 192 C 0 156.654 28.654 128 64 128 C 99.346 128 128 156.654 128 192 L 128 128 L 256 128 Z M 78 0 C 105.614 0 128 22.386 128 50 L 128 0 L 256 0 L 256 64 C 256 99.346 227.346 128 192 128 C 156.654 128 128 99.346 128 64 L 128 128 L 0 128 L 0 0 Z" fill="rgba(255,255,255,.8)"/></svg>
+        <h3>Built for stillness, not itineraries</h3>
+        <div class="media"><img src="amble-assets/feat-path.jpg" alt="Winding forest path" loading="lazy"></div>
+        <p>Amble strips away the planning that makes travel feel like a second job. Every cabin is stocked, mapped, and ready — so you can arrive and simply stop.</p>
+      </div>
+
+      <div class="feat-card">
+        <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 256 256 L 178 256 C 150.386 256 128 233.614 128 206 L 128 256 L 0 256 L 0 192 C 0 156.654 28.654 128 64 128 C 99.346 128 128 156.654 128 192 L 128 128 L 256 128 Z M 78 0 C 105.614 0 128 22.386 128 50 L 128 0 L 256 0 L 256 64 C 256 99.346 227.346 128 192 128 C 156.654 128 128 99.346 128 64 L 128 128 L 0 128 L 0 0 Z" fill="rgba(255,255,255,.8)"/></svg>
+        <h3>The gentlest way to arrive</h3>
+        <div class="media"><img src="amble-assets/feat-estate.jpg" alt="Hillside estate at golden hour" loading="lazy"></div>
+        <p>No lobby lines, no check-in forms. Keyless entry and a welcome basket mean the first five minutes feel like an exhale, not an errand.</p>
+      </div>
+
+      <div class="feat-card">
+        <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 256 256 L 178 256 C 150.386 256 128 233.614 128 206 L 128 256 L 0 256 L 0 192 C 0 156.654 28.654 128 64 128 C 99.346 128 128 156.654 128 192 L 128 128 L 256 128 Z M 78 0 C 105.614 0 128 22.386 128 50 L 128 0 L 256 0 L 256 64 C 256 99.346 227.346 128 192 128 C 156.654 128 128 99.346 128 64 L 128 128 L 0 128 L 0 0 Z" fill="rgba(255,255,255,.8)"/></svg>
+        <h3>Undisturbed, unplugged</h3>
+        <div class="media"><img src="amble-assets/feat-shed.jpg" alt="Rustic cabin interior" loading="lazy"></div>
+        <p>No screens waiting for you, no notifications to silence. Just a fire, a view, and as much quiet as you can hold.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand serif">Amble.</div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <p class="foot-col-title">Explore</p>
+          <a href="amble-home.html">Home</a>
+          <a href="amble-stays.html">Stays</a>
+          <a href="amble-experience.html">Experience</a>
+          <a href="amble-journal.html">Journal</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-col-title">Amble</p>
+          <a href="amble-contact.html">Book a stay</a>
+          <a href="mailto:hello@amble.stay">hello@amble.stay</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Amble — slow-living cabin retreats</span>
+      <span>Демо-сайт · портфолио info</span>
+    </div>
+  </div>
+</footer>
+
+<script src="amble.js?v=1"></script>
+</body>
+</html>

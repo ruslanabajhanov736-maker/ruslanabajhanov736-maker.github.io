@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Stay — Amble</title>
+<meta name="description" content="Заявка на бронирование домика Amble — форма и частые вопросы.">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="stylesheet" href="amble.css?v=4">
+</head>
+<body>
+
+<nav class="nav-wrap">
+  <div class="nav-pill">
+    <a href="amble-home.html" class="brand serif" style="font-style:italic">Amble.</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <div class="nav-drop" id="navDrop">
+    <a href="amble-home.html">Home</a>
+    <a href="amble-stays.html">Stays</a>
+    <a href="amble-experience.html">Experience</a>
+    <a href="amble-journal.html">Journal</a>
+    <a href="amble-contact.html" class="active">Book a stay</a>
+  </div>
+</nav>
+
+<main>
+<section class="page-hero" style="height:44vh;min-height:280px">
+  <img src="amble-assets/contact-flower.jpg" alt="Purple flowers in soft light" loading="eager">
+  <div class="hero-scrim"></div>
+  <div class="hero-in" style="padding-bottom:40px">
+    <div class="kicker">Contact</div>
+    <h1>Let's find your <span class="serif">dates</span></h1>
+  </div>
+</section>
+
+<section class="about" style="padding-top:64px">
+  <div id="formHolder" class="reveal">
+    <form class="form-wrap" id="bookForm">
+      <div class="f-row two">
+        <div class="f-field"><label for="fname">Name</label><input id="fname" type="text" required placeholder="Your name"></div>
+        <div class="f-field"><label for="femail">Email</label><input id="femail" type="email" required placeholder="you@email.com"></div>
+      </div>
+      <div class="f-row two">
+        <div class="f-field"><label for="fin">Check-in</label><input id="fin" type="date" required></div>
+        <div class="f-field"><label for="fout">Check-out</label><input id="fout" type="date" required></div>
+      </div>
+      <div class="f-field">
+        <label for="fcabin">Which cabin?</label>
+        <input id="fcabin" type="text" list="cabins" placeholder="The Hollow, Casa Alta…">
+        <datalist id="cabins">
+          <option value="The Hollow">
+          <option value="Casa Alta">
+          <option value="Dawn Ridge">
+          <option value="Meadow Barn">
+          <option value="Not sure yet">
+        </datalist>
+      </div>
+      <div class="f-field">
+        <label for="fmsg">Anything else?</label>
+        <textarea id="fmsg" placeholder="Number of guests, a dog joining you, special occasion…"></textarea>
+      </div>
+      <button type="submit" class="btn-ink form-submit">Send inquiry</button>
+      <p class="form-note">We reply within one business day — no booking bots, promise.</p>
+    </form>
+
+    <div class="form-success" id="formSuccess">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <h3>Inquiry sent</h3>
+      <p>We'll get back to you within a day with availability and a quote.</p>
+    </div>
+  </div>
+
+  <div class="faq-list reveal">
+    <details>
+      <summary>Do you take walk-ins?</summary>
+      <p>No — Amble is by reservation only, and each cabin is cleaned and reset between stays.</p>
+    </details>
+    <details>
+      <summary>Is there wifi?</summary>
+      <p>Each cabin has a wired connection in one room only, kept separate from the living space on purpose.</p>
+    </details>
+    <details>
+      <summary>Can I bring my dog?</summary>
+      <p>Yes — three of our four cabins are pet-friendly. Let us know when you book.</p>
+    </details>
+    <details>
+      <summary>What's the cancellation policy?</summary>
+      <p>Free cancellation up to 7 days before check-in, full refund.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand serif">Amble.</div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <p class="foot-col-title">Explore</p>
+          <a href="amble-home.html">Home</a>
+          <a href="amble-stays.html">Stays</a>
+          <a href="amble-experience.html">Experience</a>
+          <a href="amble-journal.html">Journal</a>
+        </div>
+        <div class="foot-col">
+          <p class="foot-col-title">Amble</p>
+          <a href="amble-contact.html">Book a stay</a>
+          <a href="mailto:hello@amble.stay">hello@amble.stay</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Amble — slow-living cabin retreats</span>
+      <span>Демо-сайт · портфолио info</span>
+    </div>
+  </div>
+</footer>
+
+<script src="amble.js?v=1"></script>
+</body>
+</html>
