@@ -14,15 +14,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700;800;900&family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-
-<nav>
-  <div class="nav-logo">info · Карточки · Сайты · Боты</div>
+<nav class="nav reveal" data-y="-1">
+  <div class="nav-logo">info</div>
   <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="index.html">Главная</a></li>
@@ -33,90 +31,65 @@
   </ul>
 </nav>
 
-<div class="page-header">
-  <div class="section-number">Вопросы</div>
-  <h1>Частые <em>вопросы</em></h1>
-  <p>Если не нашли ответ — просто напишите боту, он уточнит и передаст менеджеру.</p>
-</div>
-<!-- FAQ -->
-<section class="faq-section" id="faq">
-  <div class="section-header reveal">
-    <h2>Вопросы</h2>
-    <span>Частые вопросы</span>
-  </div>
-  <div class="faq-list reveal">
-    <details>
+<main>
+<header class="page-head">
+  <div class="glow glow-a"></div>
+  <div class="page-kicker reveal">Вопросы</div>
+  <h1 class="h-grad reveal" data-delay="0.1">Частые<br>вопросы</h1>
+  <p class="reveal" data-delay="0.25">
+    Если не нашли ответ — просто напишите боту, он уточнит и передаст менеджеру.
+  </p>
+</header>
+
+<section class="faq" id="faq">
+  <div class="faq-list">
+    <details class="reveal">
       <summary>Есть ли скидка при заказе нескольких карточек?</summary>
       <p>Да, каждая следующая карточка в заказе дешевле на 100 ₽.</p>
     </details>
-    <details>
+
+    <details class="reveal" data-delay="0.05">
       <summary>Как оплатить?</summary>
-      <p>Оплата российскими картами и картами Visa и Mastercard.</p>
+      <p>Оплата российскими картами, а также Visa и Mastercard.</p>
     </details>
-    <details>
+
+    <details class="reveal" data-delay="0.1">
       <summary>Как быстро будет готово?</summary>
       <p>Карточка товара — обычно 2 часа. Сайт-визитка — 1–2 дня. Telegram-бот с ИИ — 2–3 дня. Сроки зависят от объёма и сложности задачи.</p>
     </details>
-    <details>
+
+    <details class="reveal" data-delay="0.15">
       <summary>Для каких маркетплейсов делаете карточки?</summary>
       <p>Wildberries, Ozon, Яндекс Маркет и другие — учитываем формат конкретной площадки.</p>
     </details>
-    <details>
+
+    <details class="reveal" data-delay="0.2">
       <summary>Сайт и бот — это тоже вы делаете, или подрядчики?</summary>
-      <p>Делаем сами. Этот сайт и бот, которому вы сейчас пишете — наша собственная работа, можно посмотреть на странице <a href="portfolio.html" style="color:var(--rust)">«Примеры работ»</a>.</p>
+      <p>Делаем сами. Этот сайт и бот, которому вы сейчас пишете, — наша собственная работа, можно посмотреть на странице <a href="portfolio.html">«Примеры работ»</a>.</p>
     </details>
-    <details>
+
+    <details class="reveal" data-delay="0.25">
       <summary>Как сделать заказ?</summary>
       <p>Нажмите «Написать в Telegram» — ассистент уточнит, что нужно: карточка, сайт или бот, задаст пару вопросов и оформит заявку.</p>
     </details>
   </div>
 </section>
 
+<section class="cta-block">
+  <div class="glow glow-b"></div>
+  <h2 class="h-grad h-section reveal">Остались<br>вопросы?</h2>
+  <p class="reveal" data-delay="0.15">Спросите бота — он ответит сам или передаст менеджеру.</p>
+  <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="btn-cta reveal" data-delay="0.3">Написать в Telegram</a>
+</section>
 
+</main>
 
 <footer>
   <div>© 2026 info</div>
-  <div><span>✦</span> Карточки товара · Сайты · Telegram-боты</div>
+  <div>Карточки · Сайты · Telegram-боты</div>
   <div>Все права защищены</div>
 </footer>
 
-<script>
-  const cursor = document.getElementById('cursor');
-  document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
-  document.querySelectorAll('a, button, summary').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-  });
-
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 60);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-
-  setTimeout(() => reveals.forEach(el => el.classList.add('visible')), 1200);
-
-  const navToggle = document.getElementById('navToggle');
-  const navLinksEl = document.querySelector('.nav-links');
-  if (navToggle && navLinksEl) {
-    navToggle.addEventListener('click', () => {
-      navToggle.classList.toggle('open');
-      navLinksEl.classList.toggle('open');
-    });
-    navLinksEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navToggle.classList.remove('open');
-      navLinksEl.classList.remove('open');
-    }));
-  }
-</script>
-
+<script src="site.js?v=7"></script>
 </body>
 </html>

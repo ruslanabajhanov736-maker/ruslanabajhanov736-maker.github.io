@@ -1,0 +1,266 @@
+/* ============================================================
+   AMBLE — slow-living cabin retreats
+   Тёплый минимал: Inter + Instrument Serif italic, кремовые тона
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#321C04;
+  --cream:#F6E4CF;
+  --cream-light:#FFF9F2;
+  --muted:#D9C4AA;
+  --muted-hover:#CEBA9E;
+  --dark-hover:#1F1003;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+/* overflow-x на body одном не всегда клипает position:fixed/transform-потомков
+   (например, ещё не проигравшую reveal-анимацию карточку) — дублируем на html. */
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+  background:var(--cream-light);
+  color:var(--ink);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:'Instrument Serif',serif;font-style:italic}
+
+/* Фокус с клавиатуры — сайт чередует кремовый и тёмный фон (герой, features,
+   подвал), поэтому один сплошной outline на части секций был бы невидим.
+   Двухцветное кольцо (белое внутри + ink снаружи) читается на любом фоне. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px #fff,0 0 0 5px var(--ink);
+  border-radius:4px;
+}
+
+@keyframes fade-in-down{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:translateY(0)}}
+.anim-fade-in-down{animation:fade-in-down .2s ease-out}
+
+/* ---------------- ШАПКА (плавающая пилюля) ---------------- */
+.nav-wrap{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:50;width:min(92vw,720px)}
+.nav-pill{
+  background:#fff;border-radius:999px;box-shadow:0 10px 40px rgba(50,28,4,.15);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 12px 12px 22px;
+}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.01em;color:#000}
+.burger{width:40px;height:40px;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;flex-shrink:0}
+.burger span{display:block;width:16px;height:2px;background:#000;border-radius:2px;
+  transition:transform .3s cubic-bezier(.77,0,.175,1),opacity .3s cubic-bezier(.77,0,.175,1)}
+.burger.open span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger.open span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+.nav-drop{
+  margin-top:10px;background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(50,28,4,.15);
+  padding:10px;opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;
+  transition:opacity .25s cubic-bezier(.77,0,.175,1),transform .25s cubic-bezier(.77,0,.175,1);
+}
+.nav-drop.open{opacity:1;transform:none;pointer-events:auto}
+.nav-drop a{display:block;padding:12px 16px;border-radius:12px;font-size:15px;font-weight:500;transition:background .2s}
+.nav-drop a:hover{background:var(--cream)}
+.nav-drop a.active{color:#8a5a1f}
+
+/* ---------------- ГЕРОЙ ---------------- */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;margin-bottom:-25px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-scrim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;
+  align-items:center;text-align:center;padding:0 24px 56px}
+.hero h1{color:#fff;font-weight:400;line-height:1.08;letter-spacing:-.02em;
+  font-size:clamp(2.4rem,7vw,5.7rem)}
+.hero p.sub{color:rgba(255,255,255,.85);font-size:clamp(.9rem,1.4vw,1.05rem);font-weight:500;
+  max-width:440px;margin:18px auto 28px}
+.cta-bar{background:rgba(0,0,0,.25);backdrop-filter:blur(10px);border-radius:14px;
+  display:flex;align-items:center;gap:16px;padding:5px 5px 5px 24px;max-width:92vw}
+.cta-bar span{color:#fff;font-size:14px;font-weight:500}
+.cta-bar .mobile{display:none}
+.cta-bar button{background:#fff;color:#000;font-size:14px;font-weight:500;padding:11px 20px;border-radius:11px;
+  white-space:nowrap;transition:background .2s}
+.cta-bar button:hover{background:rgba(255,255,255,.9)}
+
+/* Небольшой геро-баннер для внутренних страниц */
+.page-hero{position:relative;height:60vh;min-height:380px;overflow:hidden;margin-bottom:-25px}
+.page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-hero .hero-scrim{background:rgba(0,0,0,.35)}
+.page-hero .hero-in{padding-bottom:64px}
+.page-hero h1{font-size:clamp(2rem,5.5vw,3.8rem)}
+/* text-shadow вместо расчёта на один только тёмный scrim: контраст иначе
+   зависит от того, какой участок фотографии попал под текст. */
+.page-hero .kicker{color:rgba(255,255,255,.85);font-size:12px;text-transform:uppercase;letter-spacing:.25em;margin-bottom:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* ---------------- О НАС / КРЕМОВАЯ СЕКЦИЯ ---------------- */
+.about{position:relative;z-index:10;background:var(--cream);border-radius:25px 25px 0 0;
+  padding:80px 24px}
+@media(min-width:768px){.about{padding:128px 24px}}
+
+.about-top{max-width:44rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.about-top p{font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.7;max-width:32rem}
+.about-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.pill-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 22px 6px 6px;
+  text-transform:uppercase;letter-spacing:.06em;font-size:13px;font-weight:500;transition:background .2s}
+.pill-btn .ic{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pill-dark{background:var(--ink);color:var(--cream-light)}
+.pill-dark:hover{background:var(--dark-hover)}
+.pill-muted{background:var(--muted);color:var(--ink)}
+.pill-muted:hover{background:var(--muted-hover)}
+
+.divider{display:flex;align-items:center;gap:8px;max-width:72rem;margin:64px auto}
+.divider .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
+.divider .line{flex:1;height:2px;background:var(--muted)}
+
+.about-bottom{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+@media(min-width:768px){.about-bottom{flex-direction:row;align-items:flex-start;gap:56px}}
+.about-logo{flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+.about-logo svg{width:40px;height:40px}
+.about-logo span{font-size:11px;text-transform:uppercase;letter-spacing:.2em;font-weight:600;line-height:1.6}
+.about-bottom .statement{font-size:clamp(1.4rem,3.6vw,2.3rem);line-height:1.32;font-weight:400}
+
+/* ---------------- ОСОБЕННОСТИ (липкая колонка + карточки) ---------------- */
+.features{position:relative;background:var(--ink);padding:80px 20px}
+@media(min-width:768px){.features{padding:120px 40px}}
+@media(min-width:1024px){.features{padding:120px 64px}}
+
+.feat-grid{display:grid;grid-template-columns:1fr;gap:56px}
+@media(min-width:1024px){.feat-grid{grid-template-columns:400px 1fr;gap:96px}}
+
+.feat-left{display:flex;flex-direction:column;gap:24px}
+@media(min-width:1024px){
+  .feat-left{position:sticky;top:0;height:100vh;justify-content:space-between;padding:96px 0}
+}
+.feat-left h2{color:#fff;font-size:clamp(1.6rem,4vw,2.9rem);line-height:1.2;font-weight:400}
+.feat-nav{display:none;flex-direction:column;gap:8px}
+/* Раньше пункты навигации по фичам были скрыты вплоть до 1024px — на
+   планшете (768-1023px) весь список и вторичный CTA ниже пропадали
+   целиком, хотя ширины хватает под одноколоночную раскладку. */
+@media(min-width:768px){.feat-nav{display:flex}}
+.feat-nav button{text-align:left;padding:14px 18px;border-radius:14px;background:rgba(0,0,0,.2);
+  color:rgba(255,255,255,.62);font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.feat-nav button.active{background:rgba(0,0,0,.2);color:#fff}
+.feat-cta{display:none;flex-direction:column;gap:16px}
+@media(min-width:768px){.feat-cta{display:flex}}
+.feat-cta p{color:#fff;font-size:14px;font-weight:500}
+
+.feat-cards{display:flex;flex-direction:column;gap:32px}
+.feat-card{background:rgba(0,0,0,.2);backdrop-filter:blur(6px);border-radius:24px;padding:24px;
+  display:flex;flex-direction:column;gap:20px;
+  opacity:0;transform:translateX(64px);transition:opacity .7s ease-out,transform .7s ease-out}
+@media(min-width:768px){.feat-card{padding:40px}}
+.feat-card.in{opacity:1;transform:none}
+.feat-card svg{width:40px;height:40px}
+.feat-card h3{color:#fff;font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:500}
+.feat-card .media{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.3)}
+.feat-card .media img{width:100%;height:100%;object-fit:cover}
+.feat-card p{color:rgba(255,255,255,.6);font-size:clamp(.85rem,1.6vw,1rem);line-height:1.7;font-weight:500}
+
+/* ---------------- СЕТКИ КАРТОЧЕК (Stays / Journal) ---------------- */
+.section{padding:72px 24px}
+@media(min-width:768px){.section{padding:104px 40px}}
+.section-head{max-width:72rem;margin:0 auto 48px;display:flex;justify-content:space-between;
+  align-items:flex-end;gap:24px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:400;line-height:1.1}
+.section-head .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.25em;color:#8a5a1f;margin-bottom:10px}
+
+.grid-4{max-width:72rem;margin:0 auto;display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:640px){.grid-4{grid-template-columns:1fr 1fr}}
+
+.cabin-card{border-radius:22px;overflow:hidden;background:var(--cream-light);border:1px solid var(--muted)}
+.cabin-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cabin-body{padding:22px}
+.cabin-body .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cabin-body .tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;background:var(--cream);
+  padding:4px 10px;border-radius:999px;color:var(--ink);font-weight:600}
+.cabin-body h3{font-size:1.3rem;font-weight:500;margin-bottom:6px}
+.cabin-body .price{font-size:.95rem;color:#6b4a1f;margin-bottom:14px}
+.cabin-body p{font-size:.9rem;line-height:1.6;color:#5a4128;margin-bottom:18px}
+
+.btn-ink{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream-light);
+  border-radius:999px;padding:11px 22px;font-size:13px;font-weight:500;text-transform:uppercase;
+  letter-spacing:.06em;transition:background .2s}
+.btn-ink:hover{background:var(--dark-hover)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;
+  padding:10px 20px;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;
+  transition:background .2s,color .2s}
+.btn-outline:hover{background:var(--ink);color:var(--cream-light)}
+
+/* ---------------- ЖУРНАЛ ---------------- */
+.jrow{display:flex;align-items:center;gap:20px;padding:18px;border-radius:20px;
+  background:var(--cream-light);border:1px solid var(--muted);transition:background .2s}
+.jrow:hover{background:var(--cream)}
+.jrow img{width:96px;height:72px;object-fit:cover;border-radius:14px;flex-shrink:0}
+.jrow h2{font-size:clamp(1rem,2vw,1.25rem);font-weight:500;line-height:1.3}
+.jrow .meta{margin-left:auto;text-align:right;font-size:12px;color:#8a5a1f;flex-shrink:0}
+.jlist{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+/* ---------------- ТАЙМЛАЙН (Experience) ---------------- */
+.timeline{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:1fr;gap:20px;padding:36px 0;border-top:1px solid var(--muted)}
+.tl-item:last-child{border-bottom:1px solid var(--muted)}
+@media(min-width:768px){.tl-item{grid-template-columns:120px 1fr 240px;align-items:center;gap:32px}}
+.tl-time{font-size:.85rem;text-transform:uppercase;letter-spacing:.15em;color:#8a5a1f;font-weight:600}
+.tl-text h3{font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:500;margin-bottom:8px}
+.tl-text p{font-size:.92rem;line-height:1.65;color:#5a4128}
+.tl-item img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+
+/* ---------------- ФОРМА (Contact) ---------------- */
+.form-wrap{max-width:40rem;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.f-row{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:560px){.f-row.two{grid-template-columns:1fr 1fr}}
+.f-field{display:flex;flex-direction:column;gap:6px}
+.f-field label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;color:#6b4a1f}
+.f-field input,.f-field textarea{
+  border:1.5px solid var(--muted);border-radius:12px;padding:13px 16px;font:inherit;font-size:.95rem;
+  background:var(--cream-light);color:var(--ink);transition:border-color .2s;
+}
+.f-field input:focus-visible,.f-field textarea:focus-visible{border-color:var(--ink);box-shadow:0 0 0 3px rgba(50,28,4,.18)}
+.f-field textarea{resize:vertical;min-height:110px}
+.form-submit{align-self:flex-start;margin-top:8px}
+.form-note{font-size:13px;color:#8a5a1f;margin-top:4px}
+.form-success{display:none;text-align:center;padding:48px 24px;flex-direction:column;align-items:center;gap:14px}
+.form-success.on{display:flex}
+.form-success svg{width:48px;height:48px;color:#3f7a4d}
+.form-success h3{font-size:1.4rem;font-weight:500}
+.form-success p{color:#5a4128;font-size:.95rem}
+
+.faq-list{max-width:44rem;margin:56px auto 0;display:flex;flex-direction:column}
+.faq-list details{border-top:1px solid var(--muted);padding:20px 0}
+.faq-list details:last-child{border-bottom:1px solid var(--muted)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  gap:16px;font-weight:500;font-size:1rem}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';font-size:1.4em;font-weight:300;transition:transform .25s}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list details p{margin-top:12px;font-size:.9rem;line-height:1.65;color:#5a4128}
+
+/* ---------------- ПОДВАЛ ---------------- */
+footer{background:var(--ink);color:var(--cream);padding:56px 24px 28px}
+.foot-in{max-width:72rem;margin:0 auto}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.15)}
+.foot-brand{font-size:1.6rem;font-weight:400}
+.foot-cols{display:flex;gap:56px;flex-wrap:wrap}
+.foot-col-title{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.62);margin-bottom:14px}
+.foot-col a{display:block;font-size:14px;padding:5px 0;color:rgba(255,255,255,.85);transition:opacity .2s}
+.foot-col a:hover{opacity:.7}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:12px;color:rgba(255,255,255,.62)}
+
+/* ---------------- ПОЯВЛЕНИЕ ---------------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.25,.1,.25,1),transform .8s cubic-bezier(.25,.1,.25,1)}
+.reveal.vis{opacity:1;transform:none}
+
+@media(max-width:640px){
+  .cta-bar .full{display:none}
+  .cta-bar .mobile{display:inline}
+  .tl-item img{order:-1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.feat-card{opacity:1;transform:none;transition:none}
+}

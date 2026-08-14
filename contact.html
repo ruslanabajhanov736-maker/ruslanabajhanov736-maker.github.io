@@ -14,15 +14,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700;800;900&family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-
-<nav>
-  <div class="nav-logo">info · Карточки · Сайты · Боты</div>
+<nav class="nav reveal" data-y="-1">
+  <div class="nav-logo">info</div>
   <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="index.html">Главная</a></li>
@@ -33,62 +31,65 @@
   </ul>
 </nav>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-bg">Заказ</div>
-  <div class="contact-inner reveal">
-    <div class="section-number" style="margin-bottom:24px; display:inline-block">03 / Заказать</div>
-    <h2>Готовы<br><em>начать?</em></h2>
-    <p>Напишите боту, что нужно — уточним детали, рассчитаем стоимость и возьмём заказ в работу.</p>
-    <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="contact-cta">💬 t.me/Teo_uu_bot</a>
+<main>
+<section class="cta-block" id="contact" style="min-height:88svh">
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="deco deco-tr reveal" data-x="1" data-delay="0.2"></div>
+  <div class="deco deco-bl reveal" data-x="-1" data-delay="0.3"></div>
+
+  <div class="page-kicker reveal" style="margin-bottom:0">Заказать</div>
+  <h1 class="h-grad h-section reveal" data-delay="0.1">Готовы<br>начать?</h1>
+  <p class="reveal" data-delay="0.25">
+    Напишите боту, что нужно — уточним детали, рассчитаем стоимость и возьмём заказ в работу.
+    Карточка от 800 ₽, сайт от 3000 ₽, бот с ИИ от 7000 ₽.
+  </p>
+  <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="btn-cta reveal" data-delay="0.4">Написать в Telegram</a>
+  <div class="cta-mail reveal" data-delay="0.5">t.me/Teo_uu_bot</div>
+</section>
+
+<!-- ============================ ЧТО МОЖНО ЗАКАЗАТЬ ============================ -->
+<section class="panel">
+  <h2 class="panel-title">Цены</h2>
+
+  <div class="svc-list">
+    <div class="svc-item reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-body">
+        <h3>Карточка товара</h3>
+        <p>Для Wildberries, Ozon и Яндекс Маркета. Каждая следующая карточка в заказе — дешевле на 100 ₽.</p>
+        <div class="svc-price">от 800 ₽ · 2 часа</div>
+      </div>
+    </div>
+
+    <div class="svc-item reveal" data-delay="0.1">
+      <div class="svc-num">02</div>
+      <div class="svc-body">
+        <h3>Сайт-визитка</h3>
+        <p>Лендинг под ключ с адаптивом и кнопкой заявки в Telegram. Публикуем и настраиваем сами.</p>
+        <div class="svc-price">от 3000 ₽ · 1–2 дня</div>
+      </div>
+    </div>
+
+    <div class="svc-item reveal" data-delay="0.2">
+      <div class="svc-num">03</div>
+      <div class="svc-body">
+        <h3>Telegram-бот с ИИ</h3>
+        <p>Отвечает клиентам сам и собирает заявки прямо в ваш Telegram.</p>
+        <div class="svc-price">от 7000 ₽ · 2–3 дня</div>
+      </div>
+    </div>
   </div>
 </section>
 
-
+</main>
 
 <footer>
   <div>© 2026 info</div>
-  <div><span>✦</span> Карточки товара · Сайты · Telegram-боты</div>
+  <div>Карточки · Сайты · Telegram-боты</div>
   <div>Все права защищены</div>
 </footer>
 
-<script>
-  const cursor = document.getElementById('cursor');
-  document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
-  document.querySelectorAll('a, button, summary').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-  });
-
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 60);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-
-  setTimeout(() => reveals.forEach(el => el.classList.add('visible')), 1200);
-
-  const navToggle = document.getElementById('navToggle');
-  const navLinksEl = document.querySelector('.nav-links');
-  if (navToggle && navLinksEl) {
-    navToggle.addEventListener('click', () => {
-      navToggle.classList.toggle('open');
-      navLinksEl.classList.toggle('open');
-    });
-    navLinksEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navToggle.classList.remove('open');
-      navLinksEl.classList.remove('open');
-    }));
-  }
-</script>
-
+<script src="site.js?v=7"></script>
 </body>
 </html>

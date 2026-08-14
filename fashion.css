@@ -1,0 +1,184 @@
+/* ============================================================
+   LGPSM — Future Forward Fashion
+   Белый минимал: чёрный текст, серые акценты, без свечений
+   ============================================================ */
+
+:root{
+  --pad-x:clamp(1.25rem,4.5vw,5rem);
+  --pad-y:clamp(1rem,3vh,4rem);
+  --header-pt:clamp(1.25rem,2.5vh,2.5rem);
+  --gap-nav:clamp(1rem,2.2vw,2.25rem);
+  --logo:clamp(1.35rem,1.2vw + 0.9rem,2.1rem);
+  --logo-deg:clamp(0.65rem,0.4vw + 0.45rem,0.9rem);
+  --nav:clamp(0.65rem,0.35vw + 0.5rem,0.875rem);
+  --headline:clamp(2.15rem,4.5vw + 0.75rem,5.25rem);
+  --body:clamp(0.7rem,0.35vw + 0.55rem,0.9rem);
+  --micro:clamp(0.55rem,0.25vw + 0.45rem,0.7rem);
+  --btn-px:clamp(1.15rem,1.4vw,1.75rem);
+  --btn-py:clamp(0.6rem,0.9vh,0.85rem);
+  --btn-gap:clamp(0.75rem,1vw,1.1rem);
+  --feature-pad:clamp(1rem,1.5vw,1.75rem);
+  --feature-min:clamp(13rem,18vw,20rem);
+  --globe:clamp(2.25rem,2.5vw + 1rem,3.25rem);
+  --checker-w:clamp(2.75rem,4.5vw,6.5rem);
+  --checker-h:clamp(1.35rem,2.2vw,3rem);
+  --corner:clamp(0.65rem,0.4vw + 0.4rem,0.95rem);
+  --icon:clamp(1rem,0.6vw + 0.7rem,1.35rem);
+  --drawer-pad:clamp(1.25rem,2.5vw,2.25rem);
+  --drawer-max:clamp(18rem,28vw,28rem);
+  --section-gap:clamp(0.75rem,1.5vh,1.5rem);
+  --main-py:clamp(1.25rem,4vh,4rem);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* overflow-x на body одном не всегда клипает position:fixed-потомков
+   (закрытые шторки корзины) — браузер пропагирует overflow с body на
+   viewport только при определённых условиях. Дублируем на html явно. */
+html{overflow-x:hidden}
+
+body{
+  min-height:100vh;
+  background:#fff;color:#000;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow-x:hidden;
+}
+::selection{background:#000;color:#fff}
+
+/* Фокус с клавиатуры — на белом минимал-макете нужен явный контрастный контур,
+   иначе он теряется на фоне серых бордеров/hover-состояний. */
+a:focus-visible,
+button:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:4px}
+
+.font-orbitron{font-family:'Orbitron',sans-serif}
+.font-jakarta{font-family:'Plus Jakarta Sans',sans-serif}
+
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------------- ФОН С ПРОЖЕКТОРОМ ---------------- */
+.reveal-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+@media(min-width:1024px){.reveal-bg{display:block}}
+.reveal-layer{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+#revealTop{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.reveal-grid{position:absolute;inset:0;opacity:.10}
+
+/* ---------------- ШАПКА ---------------- */
+.hdr{
+  position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding-inline:var(--pad-x);padding-top:var(--header-pt);padding-bottom:var(--section-gap);
+}
+.logo{font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:.15em;font-size:var(--logo);display:inline-flex;align-items:flex-start;transition:opacity .2s}
+.logo:hover{opacity:.8}
+.logo sup{font-size:var(--logo-deg);margin-left:.05em;margin-top:-.15em;line-height:1}
+.nav{display:flex;align-items:center;gap:var(--gap-nav)}
+.nav button,.nav a{
+  font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:var(--nav);
+  transition:opacity .2s;
+}
+.nav button:hover,.nav a:hover{opacity:.5}
+.nav .sep{color:#4b5563}
+.cart-btn{position:relative;display:inline-flex;flex-shrink:0}
+
+/* На узких экранах Shop/Collections/Journal/Look не помещаются рядом с логотипом
+   и корзиной (проверено реальным браузером: корзина уезжала за край экрана) —
+   прячем их в выпадающее меню по гамбургеру, корзина остаётся видимой всегда. */
+.burger{display:none;flex-direction:column;gap:5px;width:22px;flex-shrink:0}
+.burger span{display:block;width:100%;height:2px;background:#000;transition:transform .2s,opacity .2s}
+.burger.open span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger.open span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.nav-links{display:flex;align-items:center;gap:var(--gap-nav)}
+
+@media(max-width:639px){
+  .burger{display:flex}
+  .nav{gap:14px}
+  .nav-links{
+    position:fixed;top:calc(var(--header-pt) + 34px);right:var(--pad-x);
+    flex-direction:column;align-items:flex-end;gap:16px;
+    background:#fff;border:1.5px solid #000;border-radius:6px;
+    padding:20px 22px;transform:translateY(-8px);
+    opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;
+  }
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links .sep{display:none}
+}
+.cart-badge{
+  position:absolute;top:-6px;right:-8px;min-width:16px;height:16px;padding:0 4px;
+  border-radius:999px;background:#000;color:#fff;font-size:9px;font-weight:700;
+  display:none;align-items:center;justify-content:center;line-height:1;
+}
+.cart-badge.on{display:flex}
+
+/* ---------------- КНОПКИ ---------------- */
+.btn-line{
+  display:inline-flex;align-items:center;gap:var(--btn-gap);
+  border:1px solid #4b5563;border-radius:6px;
+  text-transform:uppercase;letter-spacing:.18em;font-size:var(--body);font-weight:500;
+  padding:var(--btn-py) var(--btn-px);
+  transition:background .25s,color .25s,border-color .25s;
+}
+.btn-line svg{transition:transform .25s}
+.btn-line:hover{background:#000;color:#fff;border-color:#000}
+.btn-line:hover svg{transform:translate(2px,-2px)}
+.btn-solid{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;
+  background:#000;color:#fff;border-radius:6px;
+  text-transform:uppercase;letter-spacing:.18em;font-size:var(--body);font-weight:600;
+  padding:var(--btn-py) var(--btn-px);transition:opacity .2s;
+}
+.btn-solid:hover{opacity:.85}
+
+/* ---------------- ШТОРКИ ---------------- */
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.2);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+.backdrop.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:70;width:100%;max-width:var(--drawer-max);
+  background:#fff;border-left:1px solid #e5e7eb;padding:var(--drawer-pad);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.25,.1,.25,1);
+}
+.drawer.on{transform:none}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.drawer-hd h2{font-family:'Orbitron',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1rem,1.6vw,1.35rem)}
+.drawer-sub{font-size:var(--micro);text-transform:uppercase;letter-spacing:.2em;color:#4b5563;margin-bottom:1.5rem}
+.drawer-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1.25rem}
+.drawer-foot{padding-top:1.25rem;border-top:1px solid #e5e7eb;margin-top:1rem}
+.drawer-note{font-size:var(--micro);text-transform:uppercase;letter-spacing:.15em;color:#4b5563;text-align:center}
+
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:1.25rem;border-bottom:1px solid #f3f4f6}
+.row:last-child{border-bottom:0}
+.row .tag{font-size:var(--micro);text-transform:uppercase;letter-spacing:.2em;color:#4b5563;display:block;margin-bottom:.35rem}
+.row h3{font-size:var(--body);font-weight:600;text-transform:uppercase;letter-spacing:.08em;line-height:1.4}
+.row .price{font-size:var(--body);color:#374151;margin-top:.35rem}
+.row .desc{font-size:var(--body);color:#4b5563;line-height:1.6;margin-top:.4rem;font-weight:400}
+.row-add{
+  flex-shrink:0;border:1px solid #d1d5db;border-radius:4px;padding:.4rem .8rem;
+  font-size:var(--micro);font-weight:600;text-transform:uppercase;letter-spacing:.15em;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.row-add:hover{background:#000;color:#fff;border-color:#000}
+.row-remove{flex-shrink:0;font-size:var(--micro);text-transform:uppercase;letter-spacing:.15em;color:#4b5563;text-decoration:underline}
+.row-remove:hover{color:#000}
+.empty{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:3rem 0;color:#4b5563;font-size:var(--body)}
+
+/* ---------------- ТОСТ ---------------- */
+.toast{
+  position:fixed;top:1.25rem;right:1.25rem;z-index:90;
+  display:flex;align-items:center;gap:.6rem;
+  background:#000;color:#fff;border-radius:6px;padding:.75rem 1rem;
+  font-size:var(--body);max-width:min(22rem,80vw);
+  transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s;
+}
+.toast.on{transform:none;opacity:1}
+.toast svg{color:#34d399;flex-shrink:0}
+
+/* ---------------- УГОЛКИ ---------------- */
+.corner{width:var(--corner);height:var(--corner);position:absolute}
+.c-tl{top:0;left:0}.c-tr{top:0;right:0}.c-bl{bottom:0;left:0}.c-br{bottom:0;right:0}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
