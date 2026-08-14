@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ruslanabajhanov736-maker.github.io/sitemap.xml
