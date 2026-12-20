@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FORMA — демонстрационный интернет-магазин женской одежды.">
+  <title>FORMA — женская одежда</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html" aria-label="FORMA, главная">FORMA</a>
+    <nav aria-label="Разделы каталога">
+      <a href="#catalog" data-filter="all">Коллекция</a>
+      <a href="#catalog" data-filter="dress">Платья</a>
+      <a href="#catalog" data-filter="jacket">Жакеты</a>
+      <a href="#catalog" data-filter="knit">Трикотаж</a>
+    </nav>
+    <button id="bag-button" type="button">Корзина <span id="bag-count">0</span></button>
+  </header>
+  <main>
+    <section class="campaign" aria-labelledby="campaign-title">
+      <img src="campaign.jpg" width="1600" height="900" alt="Модель в чёрном атласном платье в студии с тёплым светом" fetchpriority="high">
+      <div>
+        <h1 id="campaign-title">Вечерняя линия</h1>
+        <a class="button" href="#catalog" data-filter="dress">Смотреть платья</a>
+      </div>
+    </section>
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <h2 id="catalog-title">Коллекция</h2>
+        <label>Категория
+          <select id="category">
+            <option value="all">Вся одежда</option>
+            <option value="dress">Платья</option>
+            <option value="jacket">Жакеты</option>
+            <option value="knit">Трикотаж</option>
+          </select>
+        </label>
+      </div>
+      <div id="products" class="products"></div>
+      <noscript><p>Для каталога и корзины включите JavaScript.</p></noscript>
+    </section>
+    <section class="fit" aria-labelledby="fit-title">
+      <h2 id="fit-title">Как выбрать размер</h2>
+      <p>Снимите мерки по телу и сравните их с таблицей. Если мерки между двумя размерами, ориентируйтесь на посадку в описании модели.</p>
+      <table>
+        <thead><tr><th scope="col">Размер</th><th scope="col">Грудь</th><th scope="col">Талия</th><th scope="col">Бёдра</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">XS</th><td>82 см</td><td>62 см</td><td>88 см</td></tr>
+          <tr><th scope="row">S</th><td>86 см</td><td>66 см</td><td>92 см</td></tr>
+          <tr><th scope="row">M</th><td>90 см</td><td>70 см</td><td>96 см</td></tr>
+          <tr><th scope="row">L</th><td>94 см</td><td>74 см</td><td>100 см</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer><span>FORMA · Демо-магазин одежды</span><a href="../portfolio.html">Портфолио INFO Studio</a></footer>
+  <p id="notice" role="status"></p>
+  <dialog id="product" aria-labelledby="product-name">
+    <form method="dialog" class="close"><button aria-label="Закрыть карточку">×</button></form>
+    <img id="product-photo" width="724" height="724" src="dress.jpg" alt="">
+    <div class="details">
+      <h2 id="product-name"></h2>
+      <p id="product-price"></p>
+      <p id="product-copy"></p>
+      <form id="select-size">
+        <label>Размер
+          <select name="size" required>
+            <option value="">Выберите размер</option>
+            <option>XS</option><option>S</option><option>M</option><option>L</option>
+          </select>
+        </label>
+        <button class="button">В корзину</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <form method="dialog" class="close"><button aria-label="Закрыть корзину">×</button></form>
+    <div class="details">
+      <h2 id="bag-title">Корзина</h2>
+      <div id="bag-lines"></div>
+      <p id="total"></p>
+      <button id="checkout" class="button" type="button">Оформить тестовый заказ</button>
+      <p>Демо-заказ без оплаты и доставки.</p>
+    </div>
+  </dialog>
+</body>
+</html>

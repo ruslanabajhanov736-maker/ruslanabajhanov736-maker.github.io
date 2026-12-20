@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LUMEN — демонстрационный интернет-магазин светильников.">
+  <title>LUMEN — светильники для дома</title>
+  <link rel="icon" href="../favicon-robot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="store.css?v=3">
+  <script src="store.js?v=3" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="Lumen, главная">LUMEN<span>.</span></a>
+    <nav aria-label="Меню магазина">
+      <a href="#catalog">Каталог</a>
+      <a href="#guide">Как выбрать</a>
+      <a href="#questions">FAQ</a>
+    </nav>
+    <button id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Свет для дома</h1>
+        <p>Три настольных светильника. Для вечернего света у дивана, чтения перед сном и работы за столом.</p>
+        <a class="action" href="#catalog">Смотреть каталог <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="interior.jpg" width="1500" height="1125" alt="Светильник Orb на ореховой тумбе в тёплом вечернем интерьере" fetchpriority="high">
+        <figcaption><a href="#catalog" data-model="orb">Orb · опаловое стекло <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </section>
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title">Каталог</h2>
+        <label for="category">Тип светильника
+          <select id="category">
+            <option value="all">Все модели</option>
+            <option value="soft">Рассеянный свет</option>
+            <option value="task">Направленный свет</option>
+          </select>
+        </label>
+      </div>
+      <nav class="catalog-shortcuts" aria-label="Подборки светильников" hidden>
+        <button type="button" data-category="all" aria-pressed="true">Все модели</button>
+        <button type="button" data-category="soft" aria-pressed="false">Для мягкого света</button>
+        <button type="button" data-category="task" aria-pressed="false">Для рабочего стола</button>
+      </nav>
+      <div id="products" class="products"></div>
+      <noscript><p>Для каталога и корзины включите JavaScript.</p></noscript>
+    </section>
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <img src="pivot.jpg" alt="Поворотный плафон светильника Pivot" width="724" height="724" loading="lazy">
+      <div>
+        <h2 id="guide-title">Как выбрать светильник</h2>
+        <dl>
+          <dt><a href="#catalog" data-model="orb">Orb для вечернего света</a></dt>
+          <dd>Матовый шар рассеивает свет вокруг. Подойдёт для тумбы рядом с диваном или в прихожей.</dd>
+          <dt><a href="#catalog" data-model="dome">Dome для прикроватной тумбы</a></dt>
+          <dd>Купольный плафон направляет свет вниз и закрывает источник света от прямого взгляда.</dd>
+          <dt><a href="#catalog" data-model="pivot">Pivot для стола</a></dt>
+          <dd>Поворотная головка подсвечивает книгу или клавиатуру. Угол можно менять, не переставляя основание.</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Перед заказом</h2>
+      <div>
+        <details><summary>Что означает 2700 K и 3000 K?</summary><p>2700 K — более тёплый, желтоватый свет. 3000 K тоже относится к тёплому свету, но выглядит чуть белее.</p></details>
+        <details><summary>Как ухаживать за светильником?</summary><p>Отключите светильник от сети и дайте ему остыть. Стекло и окрашенные детали протирайте мягкой сухой тканью.</p></details>
+        <details><summary>Как работает тестовый заказ?</summary><p>Добавьте модель в корзину, выберите количество и нажмите «Оформить тестовый заказ». Сайт покажет подтверждение и очистит корзину. Оплата и доставка в демо отключены.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="../portfolio.html">Проект INFO Studio ↗</a>
+    <p>Демонстрационный магазин</p>
+  </footer>
+  <p id="status" class="status" role="status"></p>
+  <dialog id="product-dialog" aria-labelledby="product-title">
+    <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть описание">×</button></form>
+    <img id="product-image" src="orb.jpg" width="724" height="724" alt="">
+    <div class="dialog-content">
+      <h2 id="product-title"></h2>
+      <p id="product-description"></p>
+      <dl id="product-spec" class="specs"></dl>
+      <button id="add-product" type="button" class="action"></button>
+    </div>
+  </dialog>
+  <dialog id="cart-dialog" aria-labelledby="cart-title">
+    <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть корзину">×</button></form>
+    <div class="dialog-content">
+      <h2 id="cart-title">Корзина</h2>
+      <div id="cart-items"></div>
+      <p id="cart-total"></p>
+      <button id="checkout" class="action" type="button">Оформить тестовый заказ</button>
+      <p class="demo-note">Демо-заказ без оплаты и доставки.</p>
+    </div>
+  </dialog>
+</body>
+</html>

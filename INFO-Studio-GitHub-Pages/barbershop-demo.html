@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACKCUT — барбершop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#111214; --gold:#C9A24B; --line:#2a2b2e; --muted:#9a9a9f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 56px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.08em; }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 34px; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  nav ul a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  nav ul a:hover { color: var(--gold); }
+  html { scroll-behavior: smooth; }
+
+  .hero { padding: 90px 56px 70px; text-align: center; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px,8vw,110px); letter-spacing: 0.02em; line-height: 0.95; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 480px; margin: 24px auto 40px; line-height: 1.6; }
+  .btn { display: inline-block; background: var(--gold); color: #111; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 13px; padding: 16px 36px; border-radius: 2px; text-decoration: none; }
+
+  .strip { display: flex; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .strip div { flex: 1; text-align: center; padding: 28px; border-right: 1px solid var(--line); }
+  .strip div:last-child { border-right: none; }
+  .strip .num { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--gold); }
+  .strip .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+  .services { padding: 90px 56px; max-width: 1000px; margin: 0 auto; }
+  .services h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 0.03em; margin-bottom: 48px; text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); }
+  .grid div { background: var(--bg); padding: 36px 28px; }
+  .grid h3 { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.03em; color: var(--gold); margin-bottom: 10px; }
+  .grid p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .grid .price { margin-top: 16px; font-weight: 800; font-size: 18px; }
+
+  footer { text-align: center; padding: 60px 24px; color: var(--muted); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; border-top: 1px solid var(--line); }
+  footer span { color: var(--gold); }
+
+  .masters { padding: 90px 56px; max-width: 1000px; margin: 0 auto; }
+  .masters h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 0.03em; margin-bottom: 48px; text-align: center; }
+  .mgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .mcard { text-align: center; }
+  .mcard .avatar { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(160deg,#2a2b2e,#444); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--gold); }
+  .mcard h3 { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.03em; }
+  .mcard p { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+
+  .contact { padding: 90px 56px; text-align: center; border-top: 1px solid var(--line); }
+  .contact h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 0.03em; margin-bottom: 16px; }
+  .contact p { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .contact .btn { margin-top: 24px; }
+
+  @media (max-width: 700px) {
+    nav { flex-wrap: wrap; gap: 12px; padding: 18px 16px; }
+    nav ul { flex-wrap: wrap; gap: 10px 16px; }
+    .hero, .services, .masters, .classes, .trainers, .pricing, .schedule, .contact { padding: 36px 16px; }
+    .grid, .mgrid, .hero, .cgrid, .tgrid, .pgrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .strip { flex-wrap: wrap; }
+    .strip div { flex: 1 1 120px; padding: 12px 8px; }
+    .stable th, .stable td { padding: 8px 4px; font-size: .73rem; }
+    .stable td.time { white-space: normal; }
+    .hero h1 { overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BLACK<span>CUT</span></div>
+  <ul>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#masters">Мастера</a></li>
+    <li><a href="#services">Цены</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Стрижка —<br>это <span>ритуал</span></h1>
+  <p>Мужской барбершоп в центре города. Классика и фейд, борода и уход — без очереди, по записи.</p>
+  <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="btn">Записаться</a>
+</section>
+
+<div class="strip">
+  <div><div class="num">8</div><div class="lbl">лет на рынке</div></div>
+  <div><div class="num">6</div><div class="lbl">мастеров</div></div>
+  <div><div class="num">4.9</div><div class="lbl">рейтинг</div></div>
+</div>
+
+<section class="services" id="services">
+  <h2>Услуги</h2>
+  <div class="grid">
+    <div><h3>Стрижка</h3><p>Машинка + ножницы, укладка в подарок.</p><div class="price">от 1200 ₽</div></div>
+    <div><h3>Борода</h3><p>Оформление формы, бритьё опасной бритвой.</p><div class="price">от 900 ₽</div></div>
+    <div><h3>Комплекс</h3><p>Стрижка + борода + уход за кожей лица.</p><div class="price">от 2000 ₽</div></div>
+  </div>
+</section>
+
+<section class="masters" id="masters">
+  <h2>Мастера</h2>
+  <div class="mgrid">
+    <div class="mcard"><div class="avatar">АК</div><h3>Артём</h3><p>Классика, фейд · 6 лет опыта</p></div>
+    <div class="mcard"><div class="avatar">ДС</div><h3>Денис</h3><p>Борода, бритьё · 4 года опыта</p></div>
+    <div class="mcard"><div class="avatar">МР</div><h3>Максим</h3><p>Универсал · 8 лет опыта</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Записаться</h2>
+  <p>Пишите прямо сейчас — ассистент подберёт мастера и время.</p>
+  <p>Ежедневно, 10:00–21:00</p>
+  <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="btn">Написать в Telegram</a>
+</section>
+
+<footer>BLACKCUT · <span>✂</span> · Барбершоп с 2018 года</footer>
+
+</body>
+</html>
