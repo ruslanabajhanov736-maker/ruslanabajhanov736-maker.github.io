@@ -3,95 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Портфолио — info</title>
-<meta name="description" content="Примеры сайтов, интернет-магазина и Telegram-бота — реальный проект и демо-кейсы.">
-<link rel="icon" type="image/png" href="favicon-32.png">
-<meta property="og:title" content="Портфолио — info">
-<meta property="og:description" content="Примеры сайтов, интернет-магазина и Telegram-бота — реальный проект и демо-кейсы.">
-<meta property="og:image" content="https://ruslanabajhanov736-maker.github.io/og-image.png">
+<title>Кейсы и демо проектов — INFO Studio</title>
+<meta name="description" content="Посмотрите сайты-визитки, лендинги, интернет-магазины и Telegram-бота Тео. Откройте демо или заполните бриф на похожий проект.">
+<link rel="icon" type="image/svg+xml" href="favicon-robot.svg">
+<meta property="og:title" content="Кейсы и демо проектов — INFO Studio">
+<meta property="og:description" content="Посмотрите сайты-визитки, лендинги, интернет-магазины и Telegram-бота Тео. Откройте демо или заполните бриф на похожий проект.">
+<meta property="og:image" content="https://ruslanabajhanov736-maker.github.io/book-previews/lumen.jpg">
 <meta property="og:url" content="https://ruslanabajhanov736-maker.github.io/portfolio.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700;800;900&family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio-book.css?v=10">
+<script src="studio-navigation.js" defer></script>
+<link rel="canonical" href="https://ruslanabajhanov736-maker.github.io/portfolio.html">
+<meta property="og:image:alt" content="Превью проекта INFO Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://ruslanabajhanov736-maker.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Портфолио", "item": "https://ruslanabajhanov736-maker.github.io/portfolio.html"}]}</script>
 </head>
-<body>
+<body class="studio-page">
+<a class="skip-link" href="#main-content">К содержимому</a>
 
-<nav class="nav reveal" data-y="-1">
-  <div class="nav-logo">info</div>
-  <button class="nav-toggle" id="navToggle" aria-label="Меню"><span></span><span></span><span></span></button>
-  <ul class="nav-links">
-    <li><a href="index.html">Главная</a></li>
-    <li><a href="uslugi.html">Услуги</a></li>
-    <li><a href="portfolio.html" class="active">Примеры</a></li>
-    <li><a href="faq.html">Вопросы</a></li>
-    <li><a href="contact.html">Заказать</a></li>
-  </ul>
-</nav>
+<header class="book-header">
+  <a href="index.html" class="book-brand"><img src="info-studio-logo.svg" width="500" height="290" alt="INFO Studio"></a>
+  <button class="book-nav-toggle" type="button" aria-label="Меню" aria-controls="studio-navigation" aria-expanded="false" hidden>
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="studio-navigation" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="uslugi.html">Услуги</a>
+    <a aria-current="page" href="portfolio.html">Портфолио</a>
+    <a href="contact.html#prices">Цены</a>
+    <a href="faq.html">Вопросы</a>
+    <a href="contact.html">Связаться</a>
+  </nav>
+</header>
 
-<main>
+<main id="main-content" tabindex="-1">
+<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Портфолио</span></nav>
 <header class="page-head">
-  <div class="glow glow-a"></div>
-  <div class="page-kicker reveal">Портфолио</div>
-  <h1 class="h-grad reveal" data-delay="0.1">Примеры<br>работ</h1>
-  <p class="reveal" data-delay="0.25">
-    Сайт и бот — реальные готовые проекты, работают прямо сейчас. Ниже — примеры сайтов и магазина, которые мы умеем делать: визитка, интернет-магазин и сайт на несколько страниц.
+  <h1>Примеры работ</h1>
+  <p>
+    Наш сайт и бот Тео работают в открытом доступе. В демо можно посмотреть, как устроены визитка, каталог одежды и сайт базы отдыха.
   </p>
 </header>
 
-<!-- ============================ КЕЙСЫ ============================ -->
-<section class="cases">
-  <h2 class="h-grad h-section reveal" style="margin-bottom:clamp(40px,6vw,80px)">Кейсы</h2>
+<section class="cases" id="cases">
+  <h2 class="visually-hidden">Проекты студии</h2>
 
   <div class="case-stack">
 
-    <!-- 01 -->
     <div class="case-slot">
-      <div class="case-card" style="top:0">
+      <div class="case-card">
         <div class="case-top">
           <div class="case-id">
-            <div class="case-num">01</div>
+
             <div>
               <span class="case-label">Реальный проект</span>
-              <div class="case-title">Сайт-визитка «info»</div>
+              <h3 class="case-title">Сайт INFO Studio</h3>
             </div>
           </div>
           <a href="https://ruslanabajhanov736-maker.github.io" target="_blank" rel="noopener" class="btn-ghost">Открыть</a>
         </div>
+        <p class="project-description">Коротко показывает услуги и ведёт к заявке. Похожий сайт — от 3 000 ₽.</p>
+        <a class="project-order" href="contact.html?project=info#brief" aria-label="Хочу сайт как INFO Studio">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
         <div class="case-grid">
           <div class="case-col1">
             <div class="case-img case-fill">Лендинг</div>
             <div class="case-img case-fill">Адаптив · GitHub Pages</div>
           </div>
           <div class="case-col2">
-            <div class="case-frame"><iframe src="uslugi.html" loading="lazy" title="Страница услуг сайта info" tabindex="-1" aria-hidden="true"></iframe></div>
+            <div class="case-frame"><img src="book-previews/info.jpg" alt="" width="1000" height="710" loading="lazy"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 02 -->
     <div class="case-slot">
-      <div class="case-card" style="top:28px">
+      <div class="case-card">
         <div class="case-top">
           <div class="case-id">
-            <div class="case-num">02</div>
+
             <div>
               <span class="case-label">Реальный проект</span>
-              <div class="case-title">Telegram-бот с ИИ</div>
+              <h3 class="case-title">Telegram-бот с ИИ</h3>
             </div>
           </div>
           <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="btn-ghost">Открыть бота</a>
         </div>
-        <div class="case-grid">
+        <div class="case-grid" aria-label="Пример диалога с Тео">
           <div class="case-col1">
             <div class="case-img bot-mock">
               <div class="bot-msg in">Здравствуйте! Что нужно сделать?</div>
               <div class="bot-msg out">Карточку для WB</div>
             </div>
-            <div class="case-img case-fill">Автодиалог · Сбор заявок · Groq AI</div>
+            <div class="case-img case-fill">Тео отвечает на вопросы об услугах и передаёт заявки студии.</div>
           </div>
           <div class="case-col2">
             <div class="case-img bot-mock">
@@ -105,99 +111,182 @@
       </div>
     </div>
 
-    <!-- 03 -->
     <div class="case-slot">
-      <div class="case-card" style="top:56px">
+      <div class="case-card">
         <div class="case-top">
           <div class="case-id">
-            <div class="case-num">03</div>
+
             <div>
               <span class="case-label">Демо · сайт-визитка</span>
-              <div class="case-title">Michael Smith — портфолио</div>
+              <h3 class="case-title">Michael Smith — портфолио</h3>
             </div>
           </div>
           <a href="studio-demo.html" target="_blank" rel="noopener" class="btn-ghost">Открыть</a>
         </div>
+        <p class="project-description">Демо для специалиста, которому нужно показать работы и дать клиенту способ связаться. Похожий сайт — от 3 000 ₽.</p>
+        <a class="project-order" href="contact.html?project=studio#brief" aria-label="Хочу сайт как Michael Smith">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
         <div class="case-grid">
           <div class="case-col1">
             <div class="case-img case-fill">Тёмная тема · Видео-фон</div>
             <div class="case-img case-fill">GSAP · Стопка кейсов · Параллакс</div>
           </div>
           <div class="case-col2">
-            <div class="case-frame"><iframe src="studio-demo.html" loading="lazy" title="Демо сайта-визитки Michael Smith" tabindex="-1" aria-hidden="true"></iframe></div>
+            <div class="case-frame"><img src="book-previews/studio.jpg" alt="" width="1000" height="710" loading="lazy"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 04 -->
     <div class="case-slot">
-      <div class="case-card" style="top:84px">
+      <div class="case-card">
         <div class="case-top">
           <div class="case-id">
-            <div class="case-num">04</div>
+
             <div>
               <span class="case-label">Демо · интернет-магазин</span>
-              <div class="case-title">LGPSM — каталог с 3D-моделью</div>
+              <h3 class="case-title">LGPSM — каталог с 3D-моделью</h3>
             </div>
           </div>
           <a href="fashion-catalog.html" target="_blank" rel="noopener" class="btn-ghost">Открыть</a>
         </div>
+        <p class="project-description">Откройте каталог и нажмите на вещь на модели. Магазин — от 20 000 ₽, интерактивная модель рассчитывается отдельно.</p>
+        <a class="project-order" href="contact.html?project=fashion#brief" aria-label="Хочу сайт как LGPSM">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
         <div class="case-grid">
           <div class="case-col1">
             <div class="case-img case-fill">Белый минимал · Прожектор курсором</div>
             <div class="case-img case-fill">Клик по вещи → карточка товара</div>
           </div>
           <div class="case-col2">
-            <div class="case-frame"><iframe src="fashion-catalog.html" loading="lazy" title="Демо каталога LGPSM с интерактивной моделью" tabindex="-1" aria-hidden="true"></iframe></div>
+            <div class="case-frame"><img src="book-previews/fashion.jpg" alt="" width="1000" height="710" loading="lazy"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 05 -->
     <div class="case-slot">
-      <div class="case-card" style="top:112px">
+      <div class="case-card">
         <div class="case-top">
           <div class="case-id">
-            <div class="case-num">05</div>
+
             <div>
               <span class="case-label">Демо · сайт на 5 страниц</span>
-              <div class="case-title">Amble — домики для отдыха</div>
+              <h3 class="case-title">Amble — домики для отдыха</h3>
             </div>
           </div>
           <a href="amble-home.html" target="_blank" rel="noopener" class="btn-ghost">Открыть</a>
         </div>
+        <p class="project-description">Демо для базы отдыха. Посмотрите каталог домиков и путь до заявки. Похожий сайт — от 12 000 ₽.</p>
+        <a class="project-order" href="contact.html?project=amble#brief" aria-label="Хочу сайт как Amble">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
         <div class="case-grid">
           <div class="case-col1">
             <div class="case-img case-fill">5 страниц · Тёплый минимал</div>
             <div class="case-img case-fill">Каталог · Программа дня · Заявка</div>
           </div>
           <div class="case-col2">
-            <div class="case-frame"><iframe src="amble-home.html" loading="lazy" title="Демо сайта Amble на 5 страниц" tabindex="-1" aria-hidden="true"></iframe></div>
+            <div class="case-frame"><img src="book-previews/amble.jpg" alt="" width="1000" height="710" loading="lazy"></div>
           </div>
         </div>
       </div>
     </div>
 
+    <article class="case-card">
+      <div class="case-top">
+        <div>
+          <span class="case-label">Демо интернет-магазина</span>
+          <h3 class="case-title">LUMEN — светильники</h3>
+        </div>
+        <a href="lumen/index.html" class="btn-ghost">Открыть демо</a>
+      </div>
+      <p class="project-description">Каталог с фильтром по типу света, карточки моделей, сохранение корзины и тестовое оформление заказа.</p>
+      <a class="project-order" href="contact.html?project=lumen#brief" aria-label="Хочу сайт как LUMEN">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
+      <div class="case-frame"><img src="book-previews/lumen.jpg" alt="Витрина магазина светильников LUMEN" width="1000" height="710" loading="lazy"></div>
+    </article>
+    <article class="case-card">
+      <div class="case-top">
+        <div>
+          <span class="case-label">Демо интернет-магазина</span>
+          <h3 class="case-title">FORMA — женская одежда</h3>
+        </div>
+        <a href="forma/index.html" class="btn-ghost">Открыть демо</a>
+      </div>
+      <p class="project-description">Витрина коллекции, фильтры по категориям, таблица размеров и корзина с отдельными позициями для каждого размера.</p>
+      <a class="project-order" href="contact.html?project=forma#brief" aria-label="Хочу сайт как FORMA">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
+      <div class="case-frame"><img src="book-previews/forma.jpg" alt="Витрина коллекции FORMA" width="1000" height="710" loading="lazy"></div>
+    </article>
+    <article class="case-card">
+      <div class="case-top">
+        <div>
+          <span class="case-label">Сайт-визитка</span>
+          <h3 class="case-title">ПЛАН 24</h3>
+        </div>
+        <a href="studio-demos/arch.html" class="btn-ghost">Открыть демо</a>
+      </div>
+      <p class="project-description">Проектируем небольшие дома и интерьеры. Начинаем с планировки: как вы входите домой, где храните вещи и куда падает свет.</p>
+      <a class="project-order" href="contact.html?project=arch#brief">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
+      <div class="case-frame"><img src="book-previews/arch.jpg" alt="" width="1000" height="710" loading="lazy"></div>
+    </article>
+    <article class="case-card">
+      <div class="case-top">
+        <div>
+          <span class="case-label">Сайт-визитка</span>
+          <h3 class="case-title">ЛЕРА ВЕЙС</h3>
+        </div>
+        <a href="studio-demos/photo.html" class="btn-ghost">Открыть демо</a>
+      </div>
+      <p class="project-description">Снимаю людей в студии и на улице. Помогаю выбрать место, одежду и время съёмки.</p>
+      <a class="project-order" href="contact.html?project=photo#brief">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
+      <div class="case-frame"><img src="book-previews/photo.jpg" alt="" width="1000" height="710" loading="lazy"></div>
+    </article>
+    <article class="case-card">
+      <div class="case-top">
+        <div>
+          <span class="case-label">Лендинг услуги</span>
+          <h3 class="case-title">ВТОРОЙ ХОД</h3>
+        </div>
+        <a href="studio-demos/bike.html" class="btn-ghost">Открыть демо</a>
+      </div>
+      <p class="project-description">Проверим тормоза, переключатели и колёса, очистим и смажем цепь. Перед ремонтом согласуем работы и запчасти.</p>
+      <a class="project-order" href="contact.html?project=bike#brief">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
+      <div class="case-frame"><img src="book-previews/bike.jpg" alt="" width="1000" height="710" loading="lazy"></div>
+    </article>
+    <article class="case-card">
+      <div class="case-top">
+        <div>
+          <span class="case-label">Лендинг занятия</span>
+          <h3 class="case-title">ГЛИНА И ТЕПЛО</h3>
+        </div>
+        <a href="studio-demos/clay.html" class="btn-ghost">Открыть демо</a>
+      </div>
+      <p class="project-description">Практическое занятие для начинающих. За два часа вы попробуете круг и сделаете форму для своей чашки.</p>
+      <a class="project-order" href="contact.html?project=clay#brief">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
+      <div class="case-frame"><img src="book-previews/clay.jpg" alt="" width="1000" height="710" loading="lazy"></div>
+    </article>
   </div>
 </section>
 
+<section class="panel" id="reviews" aria-labelledby="reviews-title">
+  <h2 id="reviews-title">Отзывы клиентов</h2>
+  <p>Пока здесь нет опубликованных отзывов.</p>
+  <a href="https://t.me/Teo_uu_bot?text=Здравствуйте%21%20Хочу%20оставить%20отзыв%20об%20INFO%20Studio.">Оставить отзыв в Telegram</a>
+</section>
 <section class="cta-block">
-  <div class="glow glow-b"></div>
-  <h2 class="h-grad h-section reveal">Хотите<br>так же?</h2>
-  <p class="reveal" data-delay="0.15">Напишите боту — обсудим задачу и рассчитаем стоимость.</p>
-  <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="btn-cta reveal" data-delay="0.3">Написать в Telegram</a>
+  <h2>Хотите<br>так же?</h2>
+  <p>Напишите боту — обсудим задачу и рассчитаем стоимость.</p>
+  <a href="https://t.me/Teo_uu_bot" target="_blank" rel="noopener" class="btn-cta">Написать в Telegram</a>
 </section>
 
 </main>
 
 <footer>
+  <a href="portfolio.html#cases">Кейсы</a>
+  <a href="contact.html#prices">Цены</a>
+  <a href="privacy.html">Конфиденциальность</a>
   <div>© 2026 info</div>
   <div>Карточки · Сайты · Telegram-боты</div>
   <div>Все права защищены</div>
 </footer>
 
-<script src="site.js?v=7"></script>
+
+<a class="mobile-request" href="contact.html#brief">Оставить заявку</a>
 </body>
 </html>
