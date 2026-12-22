@@ -33,6 +33,23 @@
     { id: 'vest', title: 'MODULAR ALL-WEATHER VEST', price: 410, tag: 'PRE-ORDER' }
   ];
 
+  /* Вещи на модели. Координаты — проценты внутри кадра 4:5,
+     подобраны по исходнику 1920×960 с центральным кропом. */
+  var LOOK = [
+    { id:'hairwrap', x:52, y:8,  title:'FILAMENT HAIR WRAP', price:95,  tag:'ACCESSORY',
+      desc:'Невесомая нить-обмотка из переработанного полимера. Держит форму без фиксирующих средств и не путает волосы.',
+      spec:{ Material:'Recycled polymer filament', Weight:'12 g', Care:'Wipe clean' } },
+    { id:'facemask', x:53, y:44, title:'AERO-SHIELD FACE MASK', price:240, tag:'LIMITED EDITION',
+      desc:'Полужёсткая маска с воздушным контуром. Литой каркас распределяет давление по скулам, фильтрующий слой сменный.',
+      spec:{ Material:'Thermo-formed resin', Filter:'Replaceable N95 insert', Fit:'Adjustable strap' } },
+    { id:'harness',  x:53, y:87, title:'CYBER-TEX BODY HARNESS', price:680, tag:'SERIES 03',
+      desc:'Несущий каркас верха: рёбра жёсткости повторяют линию грудной клетки, ткань между ними тянется в четырёх направлениях.',
+      spec:{ Material:'Cyber-tex 4-way stretch', Structure:'Bonded rib frame', Sizes:'XS – XL' } },
+    { id:'shoulder', x:79, y:81, title:'ORBITAL SHOULDER PLATE', price:310, tag:'NEW DROP',
+      desc:'Съёмная накладка на плечо. Крепится магнитами к харнессу, снимается одним движением.',
+      spec:{ Material:'Matte composite', Mount:'Magnetic', Weight:'85 g' } }
+  ];
+
   var COLLECTIONS = [
     { n: 'SERIES 01', t: 'SYNTHETIC HORIZONS', d: 'Ultra-durable weather-sealed fabrics with minimalist silhouette architecture.' },
     { n: 'SERIES 02', t: 'KINETIC FORM', d: 'Ergonomic streetwear designed for maximum mobility and temperature equilibrium.' },
@@ -49,16 +66,25 @@
 
   var KEY = 'lgpsm_cart';
   var cart = [];
+  var MAX_BAG_ITEMS = 99;
+
+  function findItem(id) {
+    return CATALOG.concat(LOOK).find(function (item) { return item.id === id; });
+  }
 
   try {
-    cart = JSON.parse(localStorage.getItem(KEY) || '[]');
-    if (!Array.isArray(cart)) cart = [];
+    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(saved)) {
+      cart = saved.map(function (entry) {
+        return findItem(typeof entry === 'string' ? entry : entry && entry.id);
+      }).filter(Boolean).slice(0, MAX_BAG_ITEMS);
+    }
   } catch (e) {
     cart = []; // приватный режим или битые данные — просто начинаем с пустой
   }
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(cart.map(function (item) { return item.id; }))); } catch (e) {}
     paintBadge();
     if (document.querySelector('#drawer-cart.on')) renderCart();
   }
@@ -70,13 +96,23 @@
     });
   }
 
-  function add(item) {
-    cart.push({ id: item.id, title: item.title, price: item.price });
+  function add(id) {
+    var item = findItem(id);
+    if (!item) return;
+    if (cart.length >= MAX_BAG_ITEMS) {
+      toast('Your shopping bag is full.');
+      return;
+    }
+    cart.push(item);
     save();
     toast('Added "' + item.title + '" to your shopping bag.');
   }
 
-  function removeAt(i) { cart.splice(i, 1); save(); }
+  function removeAt(i) {
+    if (!Number.isInteger(i) || i < 0 || i >= cart.length) return;
+    cart.splice(i, 1);
+    save();
+  }
 
   /* ---------------- ТОСТ ---------------- */
 
@@ -283,8 +319,7 @@
 
       var a = e.target.closest('[data-add]');
       if (a) {
-        var item = CATALOG.concat(global.LGPSM_EXTRA || []).filter(function (i) { return i.id === a.dataset.add; })[0];
-        if (item) add(item);
+        add(a.dataset.add);
         return;
       }
 
@@ -301,7 +336,7 @@
   }
 
   global.LGPSM = {
-    ICONS: ICONS, CATALOG: CATALOG, COLLECTIONS: COLLECTIONS, JOURNAL: JOURNAL,
+    ICONS: ICONS, CATALOG: CATALOG, LOOK: LOOK, COLLECTIONS: COLLECTIONS, JOURNAL: JOURNAL,
     add: add, toast: toast, open: open, init: init, escapeHtml: escapeHtml
   };
 

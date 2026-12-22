@@ -124,30 +124,12 @@ main{position:relative;z-index:10;flex:1;padding-inline:var(--pad-x);padding-blo
   <a href="fashion-demo.html" style="text-decoration:underline;text-underline-offset:3px">← Back home</a>
 </footer>
 
-<script src="fashion.js?v=5"></script>
+<script src="fashion.js?v=6"></script>
 <script>
 (function(){
   'use strict';
 
-  /* Вещи на модели. Координаты — проценты внутри кадра 4:5,
-     подобраны по исходнику 1920×960 с центральным кропом. */
-  var LOOK = [
-    { id:'hairwrap', x:52, y:8,  title:'FILAMENT HAIR WRAP', price:95,  tag:'ACCESSORY',
-      desc:'Невесомая нить-обмотка из переработанного полимера. Держит форму без фиксирующих средств и не путает волосы.',
-      spec:{ Material:'Recycled polymer filament', Weight:'12 g', Care:'Wipe clean' } },
-    { id:'facemask', x:53, y:44, title:'AERO-SHIELD FACE MASK', price:240, tag:'LIMITED EDITION',
-      desc:'Полужёсткая маска с воздушным контуром. Литой каркас распределяет давление по скулам, фильтрующий слой сменный.',
-      spec:{ Material:'Thermo-formed resin', Filter:'Replaceable N95 insert', Fit:'Adjustable strap' } },
-    { id:'harness',  x:53, y:87, title:'CYBER-TEX BODY HARNESS', price:680, tag:'SERIES 03',
-      desc:'Несущий каркас верха: рёбра жёсткости повторяют линию грудной клетки, ткань между ними тянется в четырёх направлениях.',
-      spec:{ Material:'Cyber-tex 4-way stretch', Structure:'Bonded rib frame', Sizes:'XS – XL' } },
-    { id:'shoulder', x:79, y:81, title:'ORBITAL SHOULDER PLATE', price:310, tag:'NEW DROP',
-      desc:'Съёмная накладка на плечо. Крепится магнитами к харнессу, снимается одним движением.',
-      spec:{ Material:'Matte composite', Mount:'Magnetic', Weight:'85 g' } }
-  ];
-
-  /* Отдаём общий модуль, чтобы кнопка ADD знала про эти вещи */
-  window.LGPSM_EXTRA = LOOK.map(function(i){ return {id:i.id,title:i.title,price:i.price}; });
+  var LOOK = LGPSM.LOOK;
 
   document.getElementById('bagIcon').innerHTML = LGPSM.ICONS.bag;
   var esc = LGPSM.escapeHtml;

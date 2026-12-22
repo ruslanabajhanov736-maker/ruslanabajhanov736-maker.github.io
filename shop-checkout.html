@@ -20,15 +20,16 @@
 
 <div class="checkout-wrap">
   <h1>Оформление заказа</h1>
+  <p>Это демо. Используйте вымышленные данные.</p>
 
-  <form class="checkout-form" id="checkoutForm">
+  <form class="checkout-form" id="checkoutForm" autocomplete="off">
     <label for="custName">Имя</label>
     <input type="text" id="custName" required>
 
-    <label for="custPhone">Телефон или Telegram</label>
+    <label for="custPhone">Телефон или Telegram (пример)</label>
     <input type="text" id="custPhone" required>
 
-    <label for="custAddress">Адрес доставки</label>
+    <label for="custAddress">Адрес доставки (пример)</label>
     <textarea id="custAddress" required></textarea>
 
     <label>Способ оплаты</label>
@@ -46,7 +47,7 @@
 <footer>MARKET · демо-магазин для портфолио info</footer>
 
 <script src="shop-data.js"></script>
-<script src="shop-cart.js"></script>
+<script src="shop-cart.js?v=2"></script>
 <script>
   function selectPay(el) {
     document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
@@ -69,12 +70,11 @@
 
   document.getElementById('checkoutForm').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!getCart().length) {
+      renderSummary();
+      return;
+    }
     const order = {
-      name: document.getElementById('custName').value,
-      phone: document.getElementById('custPhone').value,
-      address: document.getElementById('custAddress').value,
-      pay: document.querySelector('.pay-option.selected').dataset.pay,
-      items: getCart().map(i => ({ ...i, name: findProduct(i.id).name, price: findProduct(i.id).price })),
       total: cartTotal(),
       orderNum: '#' + Math.floor(1000 + Math.random() * 9000),
     };

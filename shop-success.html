@@ -28,14 +28,19 @@
 <footer>MARKET · демо-магазин для портфолио info</footer>
 
 <script src="shop-data.js"></script>
-<script src="shop-cart.js"></script>
+<script src="shop-cart.js?v=2"></script>
 <script>
-  const order = JSON.parse(sessionStorage.getItem('last_order') || 'null');
-  if (order) {
-    document.getElementById('orderLine').innerHTML =
-      `Номер заказа: <b>${order.orderNum}</b>. Сумма: <b>${fmt(order.total)}</b>. Получатель: ${order.name}.`;
-  } else {
-    document.getElementById('orderLine').textContent = 'Информация о заказе недоступна.';
+  const orderLine = document.getElementById('orderLine');
+  orderLine.textContent = 'Информация о заказе недоступна.';
+  try {
+    const order = JSON.parse(sessionStorage.getItem('last_order'));
+    sessionStorage.removeItem('last_order');
+    if (order && typeof order.orderNum === 'string' && /^#\d{4}$/.test(order.orderNum)
+        && Number.isSafeInteger(order.total) && order.total >= 0) {
+      orderLine.textContent = `Номер заказа: ${order.orderNum}. Сумма: ${fmt(order.total)}.`;
+    }
+  } catch {
+    // Без доступа к хранилищу оставляем сообщение по умолчанию.
   }
 </script>
 
