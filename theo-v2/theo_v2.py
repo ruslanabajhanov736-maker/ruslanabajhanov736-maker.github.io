@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -34,7 +35,7 @@ def config():
             if "=" in line and not line.lstrip().startswith("#"):
                 k,v = line.split("=",1)
                 result[k.strip().upper()] = v.strip()
-    for key in ("TOKEN","CHAT_ID","AI_KEY","AI_URL","AI_MODEL","NOTION_TOKEN","NOTION_DATA_SOURCE_ID","THEO_DB"):
+    for key in ("TOKEN","CHAT_ID","AI_KEY","AI_URL","AI_MODEL","NOTION_TOKEN","NOTION_DATA_SOURCE_ID","THEO_DB","THEO_LEGACY_DIR"):
         if key in os.environ:
             result[key] = os.environ[key]
     return result
@@ -282,8 +283,8 @@ async def notion_sync(session,order):
         if r.status not in (200,201): raise RuntimeError(f"CRM create {r.status}")
         return (await r.json())["id"]
 
-async def deliver_once(bot,session,enabled):
-    for order in store.pending(enabled):
+async def deliver_once(bot,session,enabled,handoff=None):
+    for order in store.pending(enabled, bool(handoff)):
         d=json.loads(order["payload"])
         try:
             if order["manager_message"] is None:
@@ -293,23 +294,45 @@ async def deliver_once(bot,session,enabled):
                     f"Новая заявка {order['id']}\n"+"<a href=\"tg://user?id="+str(uid)+"\">"+html.escape(handle)+"</a>\n\n"+html.escape(brief(d)),
                     parse_mode="HTML",reply_markup=keyboard([key("✅ Беру в работу","take:"+order["id"])]))
                 store.mark(order["id"],"manager_message",message.message_id)
+            order["manager_message"]=message.message_id
             for i,f in enumerate(d.get("files",[])[order["attachments_sent"]:],start=order["attachments_sent"]):
                 sender=bot.send_photo if f["kind"]=="photo" else bot.send_document
                 await sender(int(cfg["CHAT_ID"]),f["file_id"],caption=f"{order['id']} — {f['caption']}")
                 store.mark(order["id"],"attachments_sent",i+1)
         except Exception:
             logger.warning("Manager delivery pending for %s",order["id"])
+        # Preserve the established Anastasia/SMM handoff only when explicitly
+        # configured on the production server. The old hook reports its own outcome.
+        # Mark before calling: an uncertain external delivery must not auto-duplicate.
+        if handoff and order["manager_message"] and order["smm_state"] is None:
+            store.mark(order["id"],"smm_state","attempted")
+            try:
+                await handoff(bot,order["manager_message"],order["id"],brief(d))
+            except Exception:
+                store.mark(order["id"],"smm_state","needs_review")
+                logger.warning("SMM handoff requires review for %s",order["id"])
         if enabled and order["notion_id"] is None:
             try:
                 store.mark(order["id"],"notion_id",await notion_sync(session,order))
             except Exception:
                 logger.warning("CRM delivery pending for %s",order["id"])
 
-async def deliveries(bot):
+def legacy_handoff():
+    path=cfg.get("THEO_LEGACY_DIR")
+    if not path:
+        return None
+    directory=Path(path).expanduser().resolve()
+    if not (directory/"anastasia_bot.py").is_file() or not (directory/"core.py").is_file():
+        raise RuntimeError("Legacy handoff directory is missing the current team modules")
+    sys.path.insert(0,str(directory))
+    from anastasia_bot import handoff
+    return handoff
+
+async def deliveries(bot,handoff=None):
     enabled=bool(cfg.get("NOTION_TOKEN") and cfg.get("NOTION_DATA_SOURCE_ID"))
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as session:
         while True:
-            await deliver_once(bot,session,enabled)
+            await deliver_once(bot,session,enabled,handoff)
             await asyncio.sleep(15)
 
 @router.message()
@@ -328,7 +351,7 @@ async def main():
     bot=Bot(cfg["TOKEN"])
     dp=Dispatcher()
     dp.include_router(router)
-    worker=asyncio.create_task(deliveries(bot))
+    worker=asyncio.create_task(deliveries(bot,legacy_handoff()))
     try: await dp.start_polling(bot)
     finally:
         worker.cancel()

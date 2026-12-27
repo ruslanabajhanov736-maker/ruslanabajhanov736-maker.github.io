@@ -48,3 +48,23 @@ class TestDelivery(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("private_test_handle",json.dumps(creates[0]))
             await botmod.deliver_once(fake_bot,mock,True)
             self.assertEqual(fake_bot.send_message.await_count,2)
+
+    async def test_old_smm_handoff_once_after_manager_delivery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            s=Store(Path(temp)/"t.db")
+            botmod.store=s
+            botmod.cfg={"CHAT_ID":"-100123456789"}
+            d=s.start(22,"visit")
+            for answer in ("test","Не знаю","Не знаю"):
+                d=s.answer(22,answer)
+            s.confirm(22,d["id"],d["revision"])
+            fake_bot=SimpleNamespace(send_message=AsyncMock(side_effect=[RuntimeError("test"),SimpleNamespace(message_id=7)]))
+            legacy=AsyncMock()
+            await botmod.deliver_once(fake_bot,None,False,legacy)
+            self.assertEqual(legacy.await_count,0)
+            await botmod.deliver_once(fake_bot,None,False,legacy)
+            self.assertEqual(legacy.await_count,1)
+            self.assertEqual(legacy.await_args.args[1],7)
+            await botmod.deliver_once(fake_bot,None,False,legacy)
+            self.assertEqual(legacy.await_count,1)
+            self.assertEqual(s.order(d["id"])["smm_state"],"attempted")

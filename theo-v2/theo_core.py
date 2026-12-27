@@ -83,8 +83,11 @@ class Store:
             CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, uid INTEGER NOT NULL,
                 payload TEXT NOT NULL, created TEXT NOT NULL, manager_message INTEGER,
                 attachments_sent INTEGER NOT NULL DEFAULT 0, notion_id TEXT,
-                taken_by INTEGER);
+                taken_by INTEGER, smm_state TEXT);
             """)
+            columns = {row[1] for row in c.execute("PRAGMA table_info(orders)")}
+            if "smm_state" not in columns:
+                c.execute("ALTER TABLE orders ADD COLUMN smm_state TEXT")
         try:
             os.chmod(self.path, 0o600)
         except OSError:
@@ -172,13 +175,13 @@ class Store:
                       (order_id,uid,json.dumps(d,ensure_ascii=False),now()))
             c.execute("DELETE FROM drafts WHERE uid=?", (uid,))
             return order_id, True
-    def pending(self, crm_enabled):
+    def pending(self, crm_enabled, smm_enabled=False):
         with self.db() as c:
             return [dict(row) for row in c.execute(
                 "SELECT * FROM orders WHERE manager_message IS NULL OR attachments_sent < json_array_length(payload,'$.files')"
-                + (" OR notion_id IS NULL" if crm_enabled else "") + " ORDER BY created")]
+                + (" OR notion_id IS NULL" if crm_enabled else "") + (" OR smm_state IS NULL" if smm_enabled else "") + " ORDER BY created")]
     def mark(self, id, field, value):
-        if field not in ("manager_message","attachments_sent","notion_id"):
+        if field not in ("manager_message","attachments_sent","notion_id","smm_state"):
             raise ValueError("unknown field")
         with self.db() as c:
             c.execute(f"UPDATE orders SET {field}=? WHERE id=?", (value,id))

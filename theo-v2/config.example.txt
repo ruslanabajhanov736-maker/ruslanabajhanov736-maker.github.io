@@ -14,3 +14,6 @@ NOTION_DATA_SOURCE_ID =
 
 # Optional local database location outside a public repository.
 # THEO_DB = /path/to/private/theo_v2.db
+
+# Production only: preserve existing Anastasia/SMM workflow after approval.
+# THEO_LEGACY_DIR = /path/to/private/current/info
