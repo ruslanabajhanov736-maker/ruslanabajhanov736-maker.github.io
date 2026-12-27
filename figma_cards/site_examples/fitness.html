@@ -69,6 +69,19 @@
   .stable td { padding: 12px 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink); }
   .stable td.time { font-weight: 600; color: var(--sage); white-space: nowrap; }
   .stable tr:nth-child(even) td { background: #FBF7F2; }
+
+  @media (max-width: 700px) {
+    nav { flex-wrap: wrap; gap: 12px; padding: 18px 16px; }
+    nav ul { flex-wrap: wrap; gap: 10px 16px; }
+    .hero, .services, .masters, .classes, .trainers, .pricing, .schedule, .contact { padding: 36px 16px; }
+    .grid, .mgrid, .hero, .cgrid, .tgrid, .pgrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .strip { flex-wrap: wrap; }
+    .strip div { flex: 1 1 120px; padding: 12px 8px; }
+    .stable th, .stable td { padding: 8px 4px; font-size: .73rem; }
+    .stable td.time { white-space: normal; }
+    .hero h1 { overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>

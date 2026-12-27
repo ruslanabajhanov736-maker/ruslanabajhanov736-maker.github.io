@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon-robot.svg">
 <meta property="og:title" content="Сайты для бизнеса, карточки и Telegram-боты — INFO Studio">
 <meta property="og:description" content="INFO Studio разрабатывает визитки, лендинги и интернет-магазины, оформляет карточки и настраивает Telegram-ботов. Посмотрите работы и оставьте заявку.">
-<meta property="og:image" content="https://ruslanabajhanov736-maker.github.io/book-previews/forma.jpg">
+<meta property="og:image" content="https://ruslanabajhanov736-maker.github.io/book-previews/info-studio-3d.jpg">
 <meta property="og:url" content="https://ruslanabajhanov736-maker.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,18 +21,17 @@
   "name": "INFO Studio",
   "url": "https://ruslanabajhanov736-maker.github.io/",
   "description": "Карточки товара для маркетплейсов, сайты-визитки и Telegram-боты с ИИ под ключ.",
-  "image": "https://ruslanabajhanov736-maker.github.io/book-previews/forma.jpg",
+  "image": "https://ruslanabajhanov736-maker.github.io/book-previews/info-studio-3d.jpg",
   "priceRange": "от 800 ₽",
   "sameAs": ["https://t.me/Teo_uu_bot"]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portfolio-book.css?v=10">
-<script src="studio-navigation.js" defer></script>
+<link rel="stylesheet" href="portfolio-book.css?v=13">
+<script src="studio-navigation.js?v=2" defer></script>
+<script src="studio-orbit.js" defer></script>
+<script src="studio-showcase.js" defer></script>
 <link rel="canonical" href="https://ruslanabajhanov736-maker.github.io/">
-<meta property="og:image:alt" content="Превью проекта INFO Studio">
+<meta property="og:image:alt" content="INFO Studio — синее кольцо между рукой человека и рукой робота">
 </head>
 <body class="book-home">
 <a class="skip-link" href="#main-content">К содержимому</a>
@@ -47,37 +46,114 @@
     <a href="portfolio.html">Портфолио</a>
     <a href="contact.html#prices">Цены</a>
     <a href="faq.html">Вопросы</a>
-    <a href="contact.html">Связаться</a>
   </nav>
+  <a class="header-contact" href="contact.html">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </header>
 <main id="main-content" tabindex="-1">
-<section class="gallery-intro" aria-labelledby="home-title">
-  <div class="gallery-copy">
-    <h1 id="home-title">Сайты для вашего бизнеса</h1>
-    <p>Делаем визитки, лендинги и интернет-магазины. Оформляем карточки для маркетплейсов и создаём Telegram-ботов.</p>
-    <div class="gallery-actions">
-      <a class="gallery-primary" href="contact.html#brief">Оставить заявку <span aria-hidden="true">↗</span></a>
-      <a href="contact.html#prices">Смотреть цены</a>
+<div class="studio-sequence">
+  <section class="gallery-intro" aria-labelledby="home-title">
+    <div class="studio-scene" aria-hidden="true">
+      <div class="studio-name">INFO <span>STUDIO</span></div>
+      <img class="human-hand" src="studio-hands.png" width="1536" height="1024" alt="" fetchpriority="high">
+      <img class="robot-hand" src="studio-hands.png" width="1536" height="1024" alt="">
     </div>
-    <a class="gallery-price" href="contact.html#prices">Сайт-визитка от 3&nbsp;000&nbsp;₽</a>
+    <div class="hero-controls">
+      <div class="gallery-copy">
+        <h1 id="home-title">Создаём сайты и Telegram-ботов, которые помогают бизнесу получать заявки</h1>
+        <a class="gallery-price" href="contact.html#prices">Сайты от 3&nbsp;000&nbsp;₽</a>
+      </div>
+      <a class="hero-scroll" href="#book" aria-label="К книге проектов">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+      </a>
+      <div class="gallery-actions">
+        <a class="gallery-primary" href="contact.html#brief">Рассчитать проект
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+        <a class="demo-link" href="#bot-demo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8c0-.7.7-1 1.3-.7l8.1 5.2a.8.8 0 0 1 0 1.4l-8.1 5.2c-.6.3-1.3 0-1.3-.7z"/></svg>
+          Попробовать демо
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="orbit" aria-hidden="true"><canvas></canvas></div>
+<section class="tool-demo" id="bot-demo" aria-labelledby="bot-demo-title">
+  <div>
+    <h2 id="bot-demo-title">Попробуйте запись через бота</h2>
+    <p>Выберите услугу и время в демо-чате салона «Линия». Салон вымышленный, сообщения и заявки никуда не отправляются.</p>
   </div>
-  <a class="gallery-feature" href="forma/index.html">
-    <img src="book-previews/forma.jpg" alt="" width="1000" height="710" fetchpriority="high">
-    <span><strong>FORMA</strong><small>Демо интернет-магазина одежды</small><span aria-hidden="true">↗</span></span>
-  </a>
+  <div class="tool-chat">
+    <strong>Салон «Линия» · демо</strong>
+    <ol id="demo-dialog" aria-label="Диалог с демоботом" aria-live="polite">
+      <li>Здравствуйте! Давайте подберём услугу.</li>
+    </ol>
+    <div class="tool-actions" id="demo-options"></div>
+    <noscript>Для интерактивного диалога включите JavaScript.</noscript>
+  </div>
 </section>
+</div>
+<section class="book-scene gallery-book" id="book" aria-labelledby="book-title">
+  <div class="gallery-book-heading">
+    <h2 id="book-title">Книга проектов</h2>
+    <p>Листайте проекты стрелками или свайпом. Нажмите на обложку, чтобы открыть сайт.</p>
+  </div>
+  <div class="book-viewport">
+    <div class="book-stage" id="book-stage">
+      <div class="book-object">
+      <a class="book-leaf" href="uslugi.html" data-current aria-label="INFO Studio — открыть сайт">
+        <span class="book-face"><img src="book-previews/info-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="studio-demo.html" aria-label="Michael Smith — открыть сайт">
+        <span class="book-face"><img src="book-previews/studio-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="fashion-catalog.html" aria-label="LGPSM — открыть сайт">
+        <span class="book-face"><img src="book-previews/fashion-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="amble-home.html" aria-label="Amble — открыть сайт">
+        <span class="book-face"><img src="book-previews/amble-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="lumen/index.html" aria-label="LUMEN — открыть сайт">
+        <span class="book-face"><img src="book-previews/lumen-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="forma/index.html" aria-label="FORMA — открыть сайт">
+        <span class="book-face"><img src="book-previews/forma-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="studio-demos/arch.html" aria-label="ПЛАН 24 — открыть сайт">
+        <span class="book-face"><img src="book-previews/arch-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="studio-demos/photo.html" aria-label="Лера Вейс — открыть сайт">
+        <span class="book-face"><img src="book-previews/photo-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="studio-demos/bike.html" aria-label="Второй ход — открыть сайт">
+        <span class="book-face"><img src="book-previews/bike-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      <a class="book-leaf" href="studio-demos/clay.html" aria-label="Глина и тепло — открыть сайт">
+        <span class="book-face"><img src="book-previews/clay-cover.jpg" alt="" width="390" height="690" loading="lazy" draggable="false"></span>
+      </a>
+      </div>
+    </div>
+    <div class="book-footer">
+      <div class="book-pager" hidden aria-label="Перелистывание книги">
+        <button type="button" data-step="-1" aria-label="Предыдущий проект">←</button>
+        <a aria-live="polite" href="uslugi.html">INFO Studio ↗</a>
+        <button type="button" data-step="1" aria-label="Следующий проект">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="book-projects" id="projects" aria-labelledby="projects-title">
   <div class="gallery-heading">
     <h2 id="projects-title">Избранные работы</h2>
-    <a href="#book">Открыть книгу проектов <span aria-hidden="true">↓</span></a>
+    <a href="#book">К книге проектов <span aria-hidden="true">↑</span></a>
   </div>
   <div class="book-spread">
     <article class="spread-item">
     <a class="spread-project" href="uslugi.html">
-      <img src="book-previews/info.jpg" alt="" width="1000" height="710" loading="lazy">
+      <img src="book-previews/info-services.jpg" alt="" width="1000" height="710" loading="lazy">
       <div><span><strong>INFO Studio</strong><small>Сайт студии</small></span><span aria-hidden="true">↗</span></div>
     </a>
-      <p class="project-description">Коротко показывает услуги и ведёт к заявке. Похожий сайт — от 3 000 ₽.</p>
+      <p class="project-description">На сайте можно выбрать услугу, рассчитать стоимость и подготовить заявку. Похожий сайт — от 3 000 ₽.</p>
       <a class="project-order" href="contact.html?project=info#brief" aria-label="Хочу сайт как INFO Studio">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
     </article>
     <article class="spread-item">
@@ -93,7 +169,7 @@
       <img src="book-previews/fashion.jpg" alt="" width="1000" height="710" loading="lazy">
       <div><span><strong>LGPSM</strong><small>Интернет-магазин</small></span><span aria-hidden="true">↗</span></div>
     </a>
-      <p class="project-description">Откройте каталог и нажмите на вещь на модели. Магазин — от 20 000 ₽, интерактивная модель рассчитывается отдельно.</p>
+      <p class="project-description">В каталоге нажмите на метку на фотографии модели, чтобы узнать подробности о товаре. Магазин — от 20 000 ₽, интерактивная модель рассчитывается отдельно.</p>
       <a class="project-order" href="contact.html?project=fashion#brief" aria-label="Хочу сайт как LGPSM">Хочу похожий сайт <span aria-hidden="true">↗</span></a>
     </article>
     <article class="spread-item">
@@ -150,59 +226,15 @@
     </article>
   </div>
 </section>
-<section class="book-scene gallery-book" id="book" aria-labelledby="book-title">
-  <div class="gallery-book-heading">
-    <h2 id="book-title">Книга проектов</h2>
-    <p>Листайте стрелками и нажмите на название, чтобы открыть сайт.</p>
-  </div>
-  <div class="book-viewport">
-    <div class="book-stage" id="book-stage">
-      <div class="book-object">
-      <a class="book-leaf" href="uslugi.html" data-current aria-label="INFO Studio — открыть сайт">
-        <span class="book-face"><img src="book-previews/info.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="studio-demo.html" aria-label="Michael Smith — открыть сайт">
-        <span class="book-face"><img src="book-previews/studio.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="fashion-catalog.html" aria-label="LGPSM — открыть сайт">
-        <span class="book-face"><img src="book-previews/fashion.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="amble-home.html" aria-label="Amble — открыть сайт">
-        <span class="book-face"><img src="book-previews/amble.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="lumen/index.html" aria-label="LUMEN — открыть сайт">
-        <span class="book-face"><img src="book-previews/lumen.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="forma/index.html" aria-label="FORMA — открыть сайт">
-        <span class="book-face"><img src="book-previews/forma.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="studio-demos/arch.html" aria-label="ПЛАН 24 — открыть сайт">
-        <span class="book-face"><img src="book-previews/arch.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="studio-demos/photo.html" aria-label="Лера Вейс — открыть сайт">
-        <span class="book-face"><img src="book-previews/photo.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="studio-demos/bike.html" aria-label="Второй ход — открыть сайт">
-        <span class="book-face"><img src="book-previews/bike.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      <a class="book-leaf" href="studio-demos/clay.html" aria-label="Глина и тепло — открыть сайт">
-        <span class="book-face"><img src="book-previews/clay.jpg" alt="" width="1000" height="710" draggable="false"></span>
-      </a>
-      </div>
-    </div>
-    <div class="book-footer">
-      <div class="book-pager" hidden aria-label="Перелистывание книги">
-        <button type="button" data-step="-1" aria-label="Предыдущий проект">←</button>
-        <a aria-live="polite" href="uslugi.html">INFO Studio ↗</a>
-        <button type="button" data-step="1" aria-label="Следующий проект">→</button>
-      </div>
-    </div>
-  </div>
+<section class="studio-end">
+  <div class="studio-type" aria-hidden="true">INFO <span>STUDIO</span> INFO <span>STUDIO</span> INFO <span>STUDIO</span></div>
+  <h2>Обсудим ваш проект?</h2>
+  <a class="gallery-primary" href="contact.html#brief">Собрать заявку ↗</a>
+  <a href="portfolio.html#cases">Все работы студии</a>
 </section>
-
+<a class="mobile-request" href="contact.html#brief">Оставить заявку</a>
 </main>
 <footer class="studio-footer"><a href="portfolio.html#cases">Кейсы</a><a href="contact.html#prices">Цены</a><a href="privacy.html">Конфиденциальность</a></footer>
-<script src="portfolio-book.js?v=8" defer></script>
-<a class="mobile-request" href="contact.html#brief">Оставить заявку</a>
+<script src="portfolio-book.js?v=9" defer></script>
 </body>
 </html>

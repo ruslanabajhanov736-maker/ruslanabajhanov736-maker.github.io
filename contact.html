@@ -9,18 +9,16 @@
 <link rel="icon" type="image/svg+xml" href="favicon-robot.svg">
 <meta property="og:title" content="Цены и заявка на проект — INFO Studio">
 <meta property="og:description" content="Прайс INFO Studio на карточки, сайты и Telegram-ботов. Выберите услугу, опишите задачу и отправьте её в Telegram.">
-<meta property="og:image" content="https://ruslanabajhanov736-maker.github.io/book-previews/info.jpg">
+<meta property="og:image" content="https://ruslanabajhanov736-maker.github.io/book-previews/info-studio-3d.jpg">
 <meta property="og:url" content="https://ruslanabajhanov736-maker.github.io/contact.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portfolio-book.css?v=10">
-<script src="studio-navigation.js" defer></script>
-<script src="studio-brief.js?v=5" defer></script>
+<link rel="stylesheet" href="portfolio-book.css?v=13">
+<script src="studio-navigation.js?v=2" defer></script>
+<script src="studio-orbit.js" defer></script>
+<script src="studio-brief.js?v=8" defer></script>
 <link rel="canonical" href="https://ruslanabajhanov736-maker.github.io/contact.html">
-<meta property="og:image:alt" content="Превью проекта INFO Studio">
+<meta property="og:image:alt" content="INFO Studio — синее кольцо между рукой человека и рукой робота">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://ruslanabajhanov736-maker.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Цены и заказ", "item": "https://ruslanabajhanov736-maker.github.io/contact.html"}]}</script>
 </head>
 <body class="studio-page">
@@ -37,13 +35,14 @@
     <a href="portfolio.html">Портфолио</a>
     <a href="contact.html#prices">Цены</a>
     <a href="faq.html">Вопросы</a>
-    <a aria-current="page" href="contact.html">Связаться</a>
   </nav>
+  <a class="header-contact" aria-current="page" href="contact.html">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </header>
 
 <main id="main-content" tabindex="-1">
 <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Цены и заказ</span></nav>
 <section class="cta-block" id="contact">
+  <div class="orbit" aria-hidden="true"><canvas></canvas></div>
 
   <h1>Цены и заказ</h1>
   <p>
@@ -61,20 +60,20 @@
       <div class="svc-body">
         <h3>Карточка товара</h3>
         <p>Для Wildberries, Ozon и Яндекс Маркета. При заказе от трёх карточек действует скидка 20% на все карточки в заказе.</p>
-        <div class="svc-price">от 800 ₽ · 2 часа</div>
+        <div class="svc-price" data-rate="product">от 800 ₽ · 2 часа</div>
       </div>
     </div>
 
     <details>
       <summary>Сайты — от 3 000 ₽</summary>
       <dl>
-        <dt><strong>Сайт-визитка — от 3 000 ₽</strong></dt>
+        <dt data-rate="visit"><strong>Сайт-визитка — от 3 000 ₽</strong></dt>
         <dd>Одна страница об услугах или специалисте, контакты, кнопка связи, адаптация под телефон и публикация. После запуска обновления можно заказать у студии через Telegram.</dd>
-        <dt><strong>Лендинг для продаж — от 6 000 ₽</strong></dt>
+        <dt data-rate="landing"><strong>Лендинг для продаж — от 6 000 ₽</strong></dt>
         <dd>Одна страница для товара или услуги с преимуществами, примерами работ, ответами на вопросы и формой заявки.</dd>
-        <dt><strong>Сайт для бизнеса под ключ — от 12 000 ₽</strong></dt>
+        <dt data-rate="business"><strong>Сайт для бизнеса под ключ — от 12 000 ₽</strong></dt>
         <dd>От 3 до 5 страниц с общей навигацией, дизайном, мобильной версией, заявками, базовыми настройками для поисковиков и публикацией. Если хотите сами менять тексты, фото и цены, соберём сайт в вашем аккаунте Tilda и покажем, как редактировать и публиковать изменения. Админка для сайта на коде рассчитывается отдельно.</dd>
-        <dt><strong>Интернет-магазин — от 20 000 ₽</strong></dt>
+        <dt data-rate="shop"><strong>Интернет-магазин — от 20 000 ₽</strong></dt>
         <dd>Каталог, страницы товаров, корзина и отправка заказа продавцу. Онлайн-оплата, доставка и интерактивная 3D-модель рассчитываются отдельно.</dd>
       </dl>
     </details>
@@ -82,13 +81,13 @@
     <details>
       <summary>Telegram-боты — от 4 000 ₽</summary>
       <dl>
-        <dt><strong>Бот для заявок — от 4 000 ₽</strong></dt>
+        <dt data-rate="lead"><strong>Бот для заявок — от 4 000 ₽</strong></dt>
         <dd>Меню с кнопками, анкета по готовому сценарию и отправка заполненной заявки владельцу в Telegram.</dd>
-        <dt><strong>ИИ-консультант — от 7 000 ₽</strong></dt>
-        <dd>Отвечает на свободные вопросы по услугам и ценам, уточняет задачу и передаёт заявку владельцу. Пример — <a href="https://t.me/Teo_uu_bot">Тео</a>.</dd>
-        <dt><strong>Бот с интеграцией — от 12 000 ₽</strong></dt>
+        <dt data-rate="ai"><strong>ИИ-консультант — от 7 000 ₽</strong></dt>
+        <dd>Отвечает на вопросы об услугах и ценах, уточняет задачу и передаёт заявку владельцу. Пример — <a href="https://t.me/Teo_uu_bot">Тео</a>.</dd>
+        <dt data-rate="integration"><strong>Бот с интеграцией — от 12 000 ₽</strong></dt>
         <dd>Подключение одного внешнего сервиса. Например, бот записывает заявки в Google Таблицы или передаёт их в CRM.</dd>
-        <dt><strong>Личный ИИ-ассистент — по смете</strong></dt>
+        <dt data-rate="assistant"><strong>Личный ИИ-ассистент — по смете</strong></dt>
         <dd>Собираем под ваши задачи. Можно подключить поиск в интернете, разбор фото, почту или календарь.</dd>
       </dl>
     </details>
@@ -112,6 +111,8 @@
   <h2 id="brief-title">Обсудить проект</h2>
   <p>Выберите формат. Мы подготовим черновик заявки, который можно отправить Тео в Telegram.</p>
   <form hidden>
+    <p class="tool-step" id="brief-step" tabindex="-1"></p>
+    <div class="tool-fields" data-step="0">
     <label for="brief-type">Что вам нужно?</label>
     <select id="brief-type" name="type" required>
       <option value="">Выберите формат</option>
@@ -124,25 +125,52 @@
       <option value="other">Нужна консультация</option>
     </select>
     <p class="brief-reference" hidden></p>
+    </div>
+    <div class="tool-fields" data-step="1" hidden>
+      <p id="brief-included"></p>
+      <div class="tool-fields" id="brief-bot" hidden>
+        <label for="brief-bot-type">Тип бота</label>
+        <select id="brief-bot-type"><option value="lead">Бот для заявок</option><option value="ai">ИИ-консультант</option><option value="integration">Бот с интеграцией</option><option value="assistant">Личный ИИ-ассистент</option></select>
+      </div>
+      <div class="tool-fields" id="brief-cards" hidden>
+        <label for="brief-quantity">Количество карточек</label>
+        <input id="brief-quantity" type="number" min="1" max="9999" step="1" value="1" required>
+      </div>
+      <fieldset id="brief-extras" hidden><legend>Посчитать отдельно</legend>
+        <label><input type="checkbox" value="Домен и хостинг"> Домен и хостинг</label>
+        <label><input type="checkbox" value="Платные сервисы"> Платные сервисы</label>
+        <label><input type="checkbox" value="Подключение онлайн-оплаты"> Подключение онлайн-оплаты</label>
+        <label><input type="checkbox" value="Админка для сайта на коде"> Админка для сайта на коде</label>
+        <label><input type="checkbox" value="Интерактивная 3D-модель"> Интерактивная 3D-модель</label>
+        <label><input type="checkbox" value="Доставка и её интеграция"> Доставка и её интеграция</label>
+      </fieldset>
     <label for="brief-note">Расскажите о задаче (необязательно)</label>
     <textarea id="brief-note" name="note" rows="3" maxlength="500" placeholder="Например, нужен сайт барбершопа с онлайн-записью"></textarea>
-    <button class="btn-cta" type="submit">Подготовить заявку <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="tool-fields" data-step="2" hidden>
+      <p>Проверьте черновик. Отправить его можно вручную в Telegram.</p>
+      <pre id="brief-summary" class="tool-summary"></pre>
+    </div>
+    <div class="tool-actions">
+      <button class="btn-ghost" id="brief-back" type="button" hidden>Назад</button>
+      <button class="btn-cta" type="submit">Продолжить</button>
+    </div>
   </form>
   <p class="brief-privacy"><a href="privacy.html">Как используются данные из заявки</a></p>
   <a class="brief-fallback" href="https://t.me/Teo_uu_bot">Написать Тео напрямую</a>
 </section>
+<a class="mobile-request" href="#brief">Оставить заявку</a>
 </main>
 
 <footer>
   <a href="portfolio.html#cases">Кейсы</a>
   <a href="contact.html#prices">Цены</a>
   <a href="privacy.html">Конфиденциальность</a>
-  <div>© 2026 info</div>
+  <div>© 2026 INFO Studio</div>
   <div>Карточки · Сайты · Telegram-боты</div>
   <div>Все права защищены</div>
 </footer>
 
 
-<a class="mobile-request" href="#brief">Оставить заявку</a>
 </body>
 </html>
