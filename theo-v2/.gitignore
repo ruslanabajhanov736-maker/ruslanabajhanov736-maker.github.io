@@ -1,0 +1,7 @@
+config.txt
+.env
+*.db
+*.db-*
+*.csv
+__pycache__/
+.venv/

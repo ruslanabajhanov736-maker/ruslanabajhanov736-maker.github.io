@@ -1,0 +1,16 @@
+# Copy to config.txt locally, never commit it. Use a separate TEST bot and group first.
+TOKEN =
+CHAT_ID = 0
+
+# Optional AI consultation. Without these, prices and order creation still work.
+AI_KEY =
+AI_URL =
+AI_MODEL =
+
+# Optional CRM. Configure on the server only after the parent/owner approves
+# minimal data sharing and grants this integration access to the private CRM.
+NOTION_TOKEN =
+NOTION_DATA_SOURCE_ID =
+
+# Optional local database location outside a public repository.
+# THEO_DB = /path/to/private/theo_v2.db
