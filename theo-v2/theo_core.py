@@ -4,6 +4,7 @@ import os
 import sqlite3
 import uuid
 from datetime import datetime, timezone
+from contextlib import contextmanager
 
 # Published INFO Studio price list, checked 2026-12-27.
 SERVICES = {
@@ -88,10 +89,15 @@ class Store:
             os.chmod(self.path, 0o600)
         except OSError:
             pass
+    @contextmanager
     def db(self):
         c = sqlite3.connect(self.path, timeout=15)
         c.row_factory = sqlite3.Row
-        return c
+        try:
+            with c:
+                yield c
+        finally:
+            c.close()
     def draft(self, uid):
         with self.db() as c:
             row = c.execute("SELECT payload FROM drafts WHERE uid=?", (uid,)).fetchone()
